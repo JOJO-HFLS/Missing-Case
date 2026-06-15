@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>灯塔计划</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="archive-shell">
+      <header class="archive-header">
+        <div>
+          <p class="eyebrow">/archive/lighthouse/recovered</p>
+          <h1>灯塔计划</h1>
+        </div>
+        <a class="deep-link" href="../index.html">返回 CloudBox</a>
+      </header>
+
+      <section class="archive-grid" aria-label="灯塔计划档案">
+        <article class="reader">
+          <p class="eyebrow">RECOVERED_IMAGE</p>
+          <h2>signal-map.png</h2>
+          <img class="archive-image" src="../assets/signal-map.svg" alt="灯塔信号图，标注 North Pier 和频闪顺序" />
+        </article>
+
+        <article class="reader">
+          <p class="eyebrow">SYSTEM_LOG</p>
+          <h2>校验记录</h2>
+          <div class="log">gate_02 expects lowercase text
+source: shoreline metadata
+format: place without space
+hint: North Pier becomes northpier</div>
+        </article>
+
+        <article class="reader gate-card">
+          <p class="eyebrow">GATE_02</p>
+          <h2>旧式校验口</h2>
+          <p>输入第二层密钥。线索来自首页照片元数据和这页信号图。</p>
+          <form id="secondGate" class="code-form" autocomplete="off">
+            <input id="secondCode" type="text" maxlength="24" placeholder="second key" />
+            <button type="submit">确认</button>
+          </form>
+          <p id="secondMessage" class="message">提示：地点名去掉空格。</p>
+          <div id="secondUnlocked" class="hidden">
+            <hr />
+            <p>第二层通过。最终记录已经恢复。</p>
+            <a class="deep-link" href="./signal.html">打开 /archive/lighthouse/signal</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      document.querySelector("#secondGate").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const code = document.querySelector("#secondCode").value.trim().toLowerCase();
+        const message = document.querySelector("#secondMessage");
+        if (code === "northpier") {
+          message.classList.remove("error");
+          message.textContent = "密钥正确。最终记录已解封。";
+          document.querySelector("#secondUnlocked").classList.remove("hidden");
+          return;
+        }
+        message.classList.add("error");
+        message.textContent = "密钥错误。检查照片元数据里的地点。";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云端档案室</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="系统导航">
+        <div class="brand">
+          <span class="brand-mark">C</span>
+          <div>
+            <strong>CloudBox</strong>
+            <span>内部档案</span>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-item active" data-view="drive">网盘</button>
+          <button class="nav-item" data-view="mail">邮件</button>
+          <button class="nav-item" data-view="notes">便签</button>
+          <button class="nav-item locked" data-view="vault">保险箱</button>
+        </nav>
+        <div class="status">
+          <span>同步状态</span>
+          <strong id="syncStatus">3 个项目待确认</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">2026-06-13 / guest.session</p>
+            <h1 id="viewTitle">共享网盘</h1>
+          </div>
+          <form id="globalSearch" class="search" autocomplete="off">
+            <input id="searchInput" type="search" placeholder="搜索文件、发件人或编号" />
+            <button type="submit" aria-label="搜索">⌕</button>
+          </form>
+        </header>
+
+        <section id="driveView" class="view active" aria-label="网盘文件">
+          <div class="toolbar">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="image">图片</button>
+            <button class="filter" data-filter="doc">文档</button>
+            <button class="filter" data-filter="locked">加密</button>
+          </div>
+          <div id="fileGrid" class="file-grid"></div>
+        </section>
+
+        <section id="mailView" class="view" aria-label="邮件列表">
+          <div id="mailList" class="mail-list"></div>
+          <article id="mailReader" class="reader">
+            <p class="empty">选择一封邮件。</p>
+          </article>
+        </section>
+
+        <section id="notesView" class="view notes-view" aria-label="便签">
+          <div class="note-board">
+            <button class="sticky" data-note="shift">
+              <strong>值班便签</strong>
+              <span>新密码别写完整，只留“第 2、4、6 位”。</span>
+            </button>
+            <button class="sticky blue" data-note="photo">
+              <strong>照片说明</strong>
+              <span>照片右下角的三组数字不是日期。</span>
+            </button>
+            <button class="sticky green" data-note="archive">
+              <strong>归档提醒</strong>
+              <span>所有线索都和“灯塔”有关。</span>
+            </button>
+          </div>
+          <div id="noteDetail" class="note-detail">
+            <h2>便签详情</h2>
+            <p>便签里有时只留下半句话。需要和邮件、图片互相对照。</p>
+          </div>
+        </section>
+
+        <section id="vaultView" class="view vault-view" aria-label="保险箱">
+          <div class="vault-panel">
+            <h2>保险箱</h2>
+            <p>输入访问码。系统只接受小写英文或数字。</p>
+            <form id="vaultForm" class="code-form" autocomplete="off">
+              <input id="vaultCode" type="text" maxlength="12" placeholder="access code" />
+              <button type="submit">解锁</button>
+            </form>
+            <p id="vaultMessage" class="message">提示：第一封邮件给出了方向。</p>
+          </div>
+          <div id="vaultContent" class="vault-content hidden">
+            <h2>隐藏文件夹：灯塔计划</h2>
+            <p>你找到了第一层入口。下一层档案保留了修复日志、航拍图和一个旧式校验口。</p>
+            <a class="deep-link" href="./pages/lighthouse.html">打开 /archive/lighthouse</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="fileDialog">
+      <div class="dialog-head">
+        <strong id="dialogTitle">文件</strong>
+        <button id="closeDialog" aria-label="关闭">×</button>
+      </div>
+      <div id="dialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
