@@ -3,106 +3,215 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>云端档案室</title>
+    <title>我的云盘</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="shell">
-      <aside class="sidebar" aria-label="系统导航">
-        <div class="brand">
-          <span class="brand-mark">C</span>
-          <div>
-            <strong>CloudBox</strong>
-            <span>内部档案</span>
-          </div>
-        </div>
-        <nav>
-          <button class="nav-item active" data-view="drive">网盘</button>
-          <button class="nav-item" data-view="mail">邮件</button>
-          <button class="nav-item" data-view="notes">便签</button>
-          <button class="nav-item locked" data-view="vault">保险箱</button>
-        </nav>
-        <div class="status">
-          <span>同步状态</span>
-          <strong id="syncStatus">3 个项目待确认</strong>
-        </div>
-      </aside>
-
-      <main class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">2026-06-13 / guest.session</p>
-            <h1 id="viewTitle">共享网盘</h1>
-          </div>
-          <form id="globalSearch" class="search" autocomplete="off">
-            <input id="searchInput" type="search" placeholder="搜索文件、发件人或编号" />
-            <button type="submit" aria-label="搜索">⌕</button>
+    <main class="cloud-shell" aria-label="我的云盘">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-button" type="button" aria-label="上传文件">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V4" />
+              <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+              <path d="M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" />
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="新建文件夹">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4.2l2 2.5H18a2.5 2.5 0 0 1 2.5 2.5v6.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9Z" />
+              <path d="M12 11.5v4" />
+              <path d="M10 13.5h4" />
+            </svg>
+          </button>
+          <form id="searchForm" class="search-box" autocomplete="off">
+            <svg class="search-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="5.8" />
+              <path d="m15.2 15.2 4.3 4.3" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索文件和文件夹" />
           </form>
-        </header>
+        </div>
 
-        <section id="driveView" class="view active" aria-label="网盘文件">
-          <div class="toolbar">
-            <button class="filter active" data-filter="all">全部</button>
-            <button class="filter" data-filter="image">图片</button>
-            <button class="filter" data-filter="doc">文档</button>
-            <button class="filter" data-filter="locked">加密</button>
-          </div>
-          <div id="fileGrid" class="file-grid"></div>
-        </section>
+        <div class="header-actions">
+          <button class="view-button active" type="button" aria-label="网格视图" data-layout="grid">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1.5" />
+              <rect x="14" y="4" width="6" height="6" rx="1.5" />
+              <rect x="4" y="14" width="6" height="6" rx="1.5" />
+              <rect x="14" y="14" width="6" height="6" rx="1.5" />
+            </svg>
+          </button>
+          <button class="view-button" type="button" aria-label="列表视图" data-layout="list">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6h12" />
+              <path d="M8 12h12" />
+              <path d="M8 18h12" />
+              <circle cx="4.5" cy="6" r="1" />
+              <circle cx="4.5" cy="12" r="1" />
+              <circle cx="4.5" cy="18" r="1" />
+            </svg>
+          </button>
+          <button class="view-button" type="button" aria-label="排序">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4v14" />
+              <path d="m4.5 15.5 2.5 2.5 2.5-2.5" />
+              <path d="M17 20V6" />
+              <path d="m14.5 8.5 2.5-2.5 2.5 2.5" />
+            </svg>
+          </button>
+          <span class="action-separator" aria-hidden="true"></span>
+          <button id="settingsButton" class="view-button" type="button" aria-label="设置">
+            <svg class="toolbar-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8.4A3.6 3.6 0 1 0 12 15.6A3.6 3.6 0 0 0 12 8.4Z" />
+              <path d="M18.7 13.4a7.5 7.5 0 0 0 .1-1.4 7.5 7.5 0 0 0-.1-1.4l2-1.5-2-3.5-2.4 1a7.7 7.7 0 0 0-2.4-1.4L13.6 2h-4l-.4 3.2a7.7 7.7 0 0 0-2.4 1.4l-2.4-1-2 3.5 2 1.5a7.5 7.5 0 0 0-.1 1.4 7.5 7.5 0 0 0 .1 1.4l-2 1.5 2 3.5 2.4-1a7.7 7.7 0 0 0 2.4 1.4l.4 3.2h4l.4-3.2a7.7 7.7 0 0 0 2.4-1.4l2.4 1 2-3.5-2.1-1.5Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
 
-        <section id="mailView" class="view" aria-label="邮件列表">
-          <div id="mailList" class="mail-list"></div>
-          <article id="mailReader" class="reader">
-            <p class="empty">选择一封邮件。</p>
-          </article>
-        </section>
+      <section class="path-strip" aria-label="当前位置">
+        <div class="brand-lockup">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <defs>
+                <linearGradient id="logoGradient" x1="5" y1="5" x2="35" y2="35">
+                  <stop stop-color="#5a6ff0" />
+                  <stop offset="1" stop-color="#1f9edc" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#logoGradient)" />
+              <path
+                d="M11 24.5L18.5 16.5L23.5 21.5L29.5 14.5"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3"
+              />
+              <circle cx="30" cy="14" r="2.6" fill="white" />
+            </svg>
+          </span>
+          <button id="rootButton" class="path-button" type="button">我的云盘</button>
+          <span id="pathTrail" class="path-trail"></span>
+        </div>
+      </section>
 
-        <section id="notesView" class="view notes-view" aria-label="便签">
-          <div class="note-board">
-            <button class="sticky" data-note="shift">
-              <strong>值班便签</strong>
-              <span>新密码别写完整，只留“第 2、4、6 位”。</span>
-            </button>
-            <button class="sticky blue" data-note="photo">
-              <strong>照片说明</strong>
-              <span>照片右下角的三组数字不是日期。</span>
-            </button>
-            <button class="sticky green" data-note="archive">
-              <strong>归档提醒</strong>
-              <span>所有线索都和“灯塔”有关。</span>
-            </button>
-          </div>
-          <div id="noteDetail" class="note-detail">
-            <h2>便签详情</h2>
-            <p>便签里有时只留下半句话。需要和邮件、图片互相对照。</p>
-          </div>
-        </section>
+      <section class="file-stage">
+        <div id="fileGrid" class="file-grid" aria-live="polite"></div>
+        <p id="emptyState" class="empty-state hidden">没有找到符合条件的项目。</p>
+      </section>
 
-        <section id="vaultView" class="view vault-view" aria-label="保险箱">
-          <div class="vault-panel">
-            <h2>保险箱</h2>
-            <p>输入访问码。系统只接受小写英文或数字。</p>
-            <form id="vaultForm" class="code-form" autocomplete="off">
-              <input id="vaultCode" type="text" maxlength="12" placeholder="access code" />
-              <button type="submit">解锁</button>
-            </form>
-            <p id="vaultMessage" class="message">提示：第一封邮件给出了方向。</p>
-          </div>
-          <div id="vaultContent" class="vault-content hidden">
-            <h2>隐藏文件夹：灯塔计划</h2>
-            <p>你找到了第一层入口。下一层档案保留了修复日志、航拍图和一个旧式校验口。</p>
-            <a class="deep-link" href="./pages/lighthouse.html">打开 /archive/lighthouse</a>
-          </div>
-        </section>
-      </main>
-    </div>
+      <footer class="storage-footer">
+        <span id="itemCount">0 个项目</span>
+        <span>已使用 25.6 GB / 100 GB</span>
+      </footer>
+    </main>
 
-    <dialog id="fileDialog">
+    <dialog id="fileDialog" class="content-dialog">
       <div class="dialog-head">
-        <strong id="dialogTitle">文件</strong>
-        <button id="closeDialog" aria-label="关闭">×</button>
+        <div>
+          <span id="fileDialogType" class="dialog-type">文件预览</span>
+          <strong id="fileDialogTitle">文件</strong>
+        </div>
+        <button id="closeFileDialog" class="close-button" type="button" aria-label="关闭">×</button>
       </div>
-      <div id="dialogBody" class="dialog-body"></div>
+      <div id="fileDialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <dialog id="passwordDialog" class="password-dialog">
+      <form id="passwordForm" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-type">访问受限</span>
+            <strong id="passwordTitle">需要密码</strong>
+          </div>
+          <button id="closePasswordDialog" class="close-button" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="password-body">
+          <label for="passwordInput">请输入文件夹密码</label>
+          <input id="passwordInput" type="password" autocomplete="off" />
+          <p id="passwordError" class="form-error" role="alert"></p>
+          <button class="primary-button" type="submit">打开文件夹</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-type">偏好设置</span>
+          <strong>设置</strong>
+        </div>
+        <button id="closeSettingsDialog" class="close-button" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section">
+          <h2>账号</h2>
+          <div class="plain-row">
+            <span>
+              <strong>用户名</strong>
+              <small>我爱海院888</small>
+            </span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2>显示</h2>
+          <label class="setting-row muted-row">
+            <span>
+              <strong>压缩文件名</strong>
+              <small>超过两行的文件名自动省略。</small>
+            </span>
+            <input type="checkbox" checked disabled />
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <h2>同步</h2>
+          <label class="setting-row muted-row">
+            <span>
+              <strong>自动同步</strong>
+              <small>保持当前设备的文件索引最新。</small>
+            </span>
+            <input type="checkbox" checked disabled />
+          </label>
+          <label class="setting-row muted-row">
+            <span>
+              <strong>节省流量模式</strong>
+              <small>仅在 Wi-Fi 环境下载预览。</small>
+            </span>
+            <input type="checkbox" disabled />
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <h2>安全</h2>
+          <div class="plain-row">
+            <span>
+              <strong>当前登录</strong>
+              <small>guest.session / 只读权限</small>
+            </span>
+          </div>
+          <div class="plain-row">
+            <span>
+              <strong>设备校验</strong>
+              <small>最近一次校验：2026-06-22 09:10</small>
+            </span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2>隐藏项目</h2>
+          <label class="setting-row">
+            <span>
+              <strong>显示隐藏文件夹</strong>
+              <small>打开后，网盘中会出现名为“隐藏文件夹”的项目。</small>
+            </span>
+            <input id="showHiddenToggle" class="switch-input" type="checkbox" />
+          </label>
+        </section>
+      </div>
     </dialog>
 
     <script src="./script.js"></script>
