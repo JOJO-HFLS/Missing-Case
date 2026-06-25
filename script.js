@@ -539,14 +539,27 @@ const layoutButtons = document.querySelectorAll("[data-layout]");
 const cloudShell = document.querySelector(".cloud-shell");
 
 function getCurrentFolder() {
-  return appState.path.reduce((folder, id, index) => {
-    if (index === 0) return fileSystem.root;
-    return getFolderItems(folder).find((item) => item.id === id);
-  }, fileSystem.root);
+  let folder = fileSystem.root;
+
+  for (const id of appState.path.slice(1)) {
+    const nextFolder = getFolderItems(folder).find((item) => item.id === id && isFolder(item));
+    if (!nextFolder) {
+      appState.path = ["root"];
+      return fileSystem.root;
+    }
+    folder = nextFolder;
+  }
+
+  return folder;
 }
 
 function getFolderItems(folder) {
   return folder.items || folder.children || [];
+}
+
+function resetSearch() {
+  appState.searchQuery = "";
+  searchInput.value = "";
 }
 
 function getVisibleItems(folder) {
@@ -626,11 +639,11 @@ function getIconSvg(type) {
     hidden: `<svg class="${className}" viewBox="0 0 32 32"><path fill="currentColor" d="M3 10a3 3 0 0 1 3-3h7l2.7 3H26a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10Z"/><path fill="#fff" d="M9 18.8c1.8-3 4.1-4.5 7-4.5s5.2 1.5 7 4.5c-1.8 3-4.1 4.5-7 4.5s-5.2-1.5-7-4.5Zm7 2.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></svg>`,
     doc: `<svg class="${className}" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M9 4h10l5 5v19H9z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" d="M13 16h8M13 21h8"/><path fill="currentColor" d="M18 4v7h7"/></svg>`,
     image: `<svg class="${className}" viewBox="0 0 32 32"><rect width="20" height="22" x="6" y="5" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/><circle cx="13" cy="12" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m9 23 5-6 4 4 2-3 3 5"/></svg>`,
-    audio: `<svg class="${className}" viewBox="0 0 24 24" role="img" aria-label="音频文件"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6h6M9 18v-6l6-2v6"/><circle cx="9" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+    audio: `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="音频文件"><g data-layer="base" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.3" d="M8 4.5h10.8L24 9.7v17.8H8z"/><path stroke-width="2.3" d="M18.5 4.8v5.4h5.2"/></g><g data-layer="detail"><path fill="currentColor" d="M20.5 13.6v8.2a3.25 3.25 0 1 1-2.2-3.08v-4.07l-6 1.7v6.25a3.25 3.25 0 1 1-2.2-3.08v-5.7a1.1 1.1 0 0 1 .8-1.06l8.2-2.3a1.1 1.1 0 0 1 1.4 1.14Z"/><path fill="#fff" fill-opacity=".62" d="M12.35 15.08 18.3 13.4v1.78l-5.95 1.68z"/></g></svg>`,
     video: `<svg class="${className}" viewBox="0 0 32 32"><rect width="17" height="13" x="5" y="10" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/><path fill="currentColor" d="m22 14 6-3v11l-6-3z"/></svg>`,
     archive: `<svg class="${className}" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M9 4h10l5 5v19H9z"/><path fill="currentColor" d="M18 4v7h7M13 13h3v3h-3zm3 3h3v3h-3zm-3 3h3v3h-3z"/></svg>`,
-    cache: `<svg class="${className}" viewBox="0 0 32 32" role="img" aria-label="缓存文件"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" d="M8 4h11l5 5v19H8z"/><path fill="currentColor" d="M18 4v7h7"/><ellipse cx="15.5" cy="15" fill="none" stroke="currentColor" stroke-width="2.1" rx="5.8" ry="2.7"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1" d="M9.7 15v4.8c0 1.5 2.6 2.7 5.8 2.7s5.8-1.2 5.8-2.7V15"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M23.6 17.4h2.8v-2.8M25.9 17a5.5 5.5 0 0 0-2.5-4.2"/></svg>`,
-    exe: `<svg class="${className}" viewBox="0 0 32 32" role="img" aria-label="exe文件"><path fill="currentColor" d="M8 3.5h11.2L26 10.3V26a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3Z"/><path fill="#fed7aa" d="M19 3.8v5.6a1.3 1.3 0 0 0 1.3 1.3h5.4Z"/><rect width="16.8" height="11.6" x="7.6" y="12.4" fill="#fff7ed" rx="2"/><g fill="none" stroke="#c2410c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><circle cx="14" cy="18.3" r="2.7"/><path d="M14 13.8v-1.1M14 23.9v-1.1M9.5 18.3H8.4M19.6 18.3h-1.1M10.8 15.1l-.8-.8M18 22.3l-.8-.8M17.2 15.1l.8-.8M10 22.3l.8-.8"/><circle cx="21" cy="14.9" r="1.9"/><path d="M21 11.7v-.8M21 18.9v-.8M17.8 14.9H17M25 14.9h-.8M18.7 12.6l-.6-.6M23.9 17.8l-.6-.6M23.3 12.6l.6-.6M18.1 17.8l.6-.6"/></g><path fill="#fff" fill-opacity=".72" d="M8.5 6.4h7.8v2H8.5z"/><path fill="#9a3412" fill-opacity=".28" d="M8 29h15a3 3 0 0 0 3-3v-1H5v1a3 3 0 0 0 3 3Z"/></svg>`,
+    cache: `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="缓存文件"><g data-layer="base" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.3" d="M8 4.5h10.8L24 9.7v17.8H8z"/><path stroke-width="2.3" d="M18.5 4.8v5.4h5.2"/></g><g data-layer="detail" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="15.4" cy="15" stroke-width="1.9" rx="5.5" ry="2.55"/><path stroke-width="1.9" d="M9.9 15v5.2c0 1.42 2.46 2.55 5.5 2.55s5.5-1.13 5.5-2.55V15"/><path stroke-width="1.7" d="M10 17.65c0 1.4 2.43 2.52 5.4 2.52 2.95 0 5.34-1.1 5.5-2.45"/></g><g data-layer="highlight" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.7" d="M24.2 17.1h2.5v-2.5"/><path stroke-width="1.7" d="M26.35 16.75a6.05 6.05 0 0 0-2.75-4.55"/></g></svg>`,
+    exe: `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="exe文件"><g data-layer="base"><path fill="currentColor" d="M8 3.5h11.2L26 10.3V26a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3Z"/><path fill="#fed7aa" d="M19 3.8v5.45a1.35 1.35 0 0 0 1.35 1.35h5.25Z"/></g><g data-layer="detail"><rect width="17.4" height="12.4" x="7.3" y="12.2" fill="#fff7ed" rx="2.2"/><g fill="none" stroke="#c2410c" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.05" cy="18.65" r="3" stroke-width="1.55"/><path stroke-width="1.45" d="M14.05 13.75v-1.15M14.05 24.7v-1.15M9.15 18.65H8M20.1 18.65h-1.15M10.58 15.18l-.82-.82M18.34 22.94l-.82-.82M17.52 15.18l.82-.82M9.76 22.94l.82-.82"/><circle cx="21" cy="15.1" r="2.05" stroke-width="1.45"/><path stroke-width="1.35" d="M21 11.75v-.8M21 19.25v-.8M17.65 15.1h-.8M25.15 15.1h-.8M18.6 12.7l-.57-.57M23.97 18.07l-.57-.57M23.4 12.7l.57-.57M18.03 18.07l.57-.57"/></g></g><g data-layer="highlight"><path fill="#fff" fill-opacity=".68" d="M8.6 6.3h7.65v1.8H8.6z"/><path fill="#9a3412" fill-opacity=".22" d="M8 29h15a3 3 0 0 0 3-3v-1H5v1a3 3 0 0 0 3 3Z"/></g></svg>`,
   };
 
   return icons[type] || icons.doc;
@@ -669,8 +682,7 @@ function openFolder(folder) {
 
 function enterFolder(folder) {
   appState.path.push(folder.id);
-  appState.searchQuery = "";
-  searchInput.value = "";
+  resetSearch();
   render();
 }
 
@@ -833,8 +845,7 @@ function findItemById(folder, id) {
 
 rootButton.addEventListener("click", () => {
   appState.path = ["root"];
-  appState.searchQuery = "";
-  searchInput.value = "";
+  resetSearch();
   render();
 });
 
@@ -844,8 +855,7 @@ pathTrail.addEventListener("click", (event) => {
 
   const pathIndex = Number(segment.dataset.pathIndex);
   appState.path = appState.path.slice(0, pathIndex + 1);
-  appState.searchQuery = "";
-  searchInput.value = "";
+  resetSearch();
   render();
 });
 

@@ -84,14 +84,10 @@
       }
 
       .stage3-main {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 300px;
-        gap: 12px;
         padding: 12px;
       }
 
-      .module-panel,
-      .detail-panel {
+      .module-panel {
         border: 1px solid #4c0000;
         background: #030000;
       }
@@ -106,7 +102,7 @@
 
       .module-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         border-top: 1px solid #260000;
         border-left: 1px solid #260000;
       }
@@ -147,33 +143,535 @@
         font-size: 12px;
       }
 
-      .detail-body {
-        min-height: 396px;
-        padding: 12px;
-        color: #c60000;
-        font-family: "SimSun", "Songti SC", serif;
-        font-size: 13px;
-        line-height: 1.75;
+      .hidden {
+        display: none;
       }
 
-      .detail-title {
-        margin: 0 0 10px;
-        color: #ff1d1d;
-        font-family: "LiSu", "STLiti", "KaiTi", "SimSun", serif;
+      .detail-panel {
+        border: 1px solid #4c0000;
+        background: #030000;
+      }
+
+      .detail-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #4c0000;
+        padding: 7px 10px;
+        background: #120000;
+      }
+
+      .detail-toolbar h2 {
+        margin: 0;
+        color: #ff2222;
+        font-size: 19px;
+        font-weight: 400;
+      }
+
+      .back-button {
+        border: 1px solid #5a0000;
+        padding: 4px 10px;
+        background: #080000;
+        color: #d90000;
+        cursor: pointer;
+      }
+
+      .back-button:hover {
+        background: #220000;
+        color: #ff3030;
+      }
+
+      .purchase-record {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        border-top: 1px solid #260000;
+        border-left: 1px solid #260000;
+        font-family: "SimSun", "Songti SC", serif;
+      }
+
+      .record-label,
+      .record-value {
+        min-height: 44px;
+        border-right: 1px solid #260000;
+        border-bottom: 1px solid #260000;
+        padding: 12px;
+        line-height: 1.7;
+      }
+
+      .record-label {
+        background: #100000;
+        color: #ff2222;
+        font-weight: 700;
+      }
+
+      .record-value {
+        background: #060000;
+        color: #c90000;
+      }
+
+      .record-value del {
+        color: #850000;
+      }
+
+      .approval-result {
+        margin: 0;
+        border-top: 1px solid #4c0000;
+        padding: 18px 12px;
+        background: #110000;
+        color: #ff2222;
+        font-size: 24px;
+        text-align: center;
+      }
+
+      .camera-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid #260000;
+        border-left: 1px solid #260000;
+      }
+
+      .camera-item {
+        display: grid;
+        min-height: 96px;
+        align-content: center;
+        gap: 7px;
+        border: 0;
+        border-right: 1px solid #260000;
+        border-bottom: 1px solid #260000;
+        padding: 12px;
+        background: #070000;
+        color: #840000;
+        text-align: center;
+      }
+
+      .camera-item.is-online {
+        color: #22b14c;
+        cursor: pointer;
+      }
+
+      .camera-item.is-online:hover {
+        background: #001909;
+        color: #36ff70;
+      }
+
+      .camera-name {
+        font-size: 21px;
+      }
+
+      .camera-status {
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 12px;
+      }
+
+      .camera-title {
+        margin: 0;
+        border-bottom: 1px solid #260000;
+        padding: 12px;
+        background: #080000;
+        color: #ff2222;
         font-size: 24px;
         font-weight: 400;
       }
 
-      .detail-body p {
+      .camera-frame {
+        position: relative;
+        min-height: 320px;
+        padding: 12px;
+        background: #000000;
+      }
+
+      .camera-feed {
+        display: block;
+        width: 100%;
+        max-height: 68vh;
+        object-fit: contain;
+        border: 1px solid #330000;
+        background: #050000;
+      }
+
+      .terminal-notice {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        max-width: min(390px, calc(100vw - 32px));
+        border: 2px solid #ff1d1d;
+        padding: 14px 18px;
+        background: #1b0000;
+        color: #ff3333;
+        box-shadow: 0 0 28px rgba(255, 0, 0, 0.45);
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 18px;
+        transform: translateY(-18px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .terminal-notice.is-visible {
+        animation: notice-in 540ms steps(4, end) forwards;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+
+      @keyframes notice-in {
+        from {
+          opacity: 0;
+          transform: translateY(-18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .terminal-chat {
+        position: fixed;
+        top: 84px;
+        right: 24px;
+        width: min(360px, calc(100vw - 32px));
+        border: 2px solid #7a0000;
+        background: #060000;
+        color: #ff2020;
+        box-shadow: 0 0 18px rgba(255, 0, 0, 0.32);
+        z-index: 11;
+      }
+
+      .terminal-chat.hidden {
+        display: none;
+      }
+
+      .chat-titlebar {
+        border-bottom: 1px solid #7a0000;
+        padding: 6px 8px;
+        background: #170000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 14px;
+      }
+
+      .chat-log {
+        min-height: 132px;
+        padding: 10px;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .chat-line {
         margin: 0 0 8px;
       }
 
-      .log-box {
-        margin-top: 12px;
-        border-top: 1px solid #330000;
-        padding-top: 10px;
-        color: #8c0000;
-        white-space: pre-wrap;
+      .permission-prompt {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        width: min(340px, calc(100vw - 36px));
+        border: 1px solid #6a6a6a;
+        background: #f3f3f3;
+        color: #111111;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+        font-family: "SimSun", "Songti SC", serif;
+        z-index: 12;
+      }
+
+      .permission-prompt.hidden {
+        display: none;
+      }
+
+      .permission-body {
+        padding: 14px 14px 10px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      .permission-actions {
+        border-top: 1px solid #d0d0d0;
+        padding: 8px 10px;
+        text-align: right;
+      }
+
+      .permission-close {
+        border: 1px solid #8d8d8d;
+        padding: 4px 16px;
+        background: #ffffff;
+        color: #111111;
+        font-family: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .dialer-modal {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        width: min(342px, calc(100vw - 36px));
+        border: 2px solid #2e2e34;
+        border-radius: 34px;
+        padding: 12px;
+        background: linear-gradient(145deg, #2a2a30, #050506 72%);
+        color: #f5f5f5;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        transform: translate(-50%, -50%);
+        z-index: 13;
+      }
+
+      .dialer-modal.hidden {
+        display: none;
+      }
+
+      .phone-screen {
+        border-radius: 26px;
+        padding: 10px 18px 18px;
+        background: #050505;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      }
+
+      .phone-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 24px;
+        color: #f2f2f2;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+      }
+
+      .phone-sensors {
+        width: 74px;
+        height: 20px;
+        border-radius: 999px;
+        background: #000000;
+      }
+
+      .phone-status-icons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .phone-icon {
+        width: 18px;
+        height: 18px;
+        color: #f2f2f2;
+      }
+
+      .phone-battery-icon {
+        width: 24px;
+        height: 18px;
+        color: #f2f2f2;
+      }
+
+      .dialer-screen {
+        min-height: 90px;
+        margin: 20px 0 12px;
+        padding: 6px 4px;
+        text-align: center;
+      }
+
+      .dialer-warning {
+        min-height: 22px;
+        color: #ff4b4b;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 13px;
+      }
+
+      .dialer-number {
+        min-height: 42px;
+        padding-top: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 38px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        color: #ffffff;
+      }
+
+      .dialer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px 18px;
+        justify-items: center;
+      }
+
+      .dialer-key,
+      .dialer-call,
+      .dialer-clear {
+        border: 0;
+        color: #f2f2f2;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+      }
+
+      .dialer-key {
+        width: 64px;
+        height: 64px;
+        border-radius: 999px;
+        background: #333338;
+        font-size: 28px;
+        font-weight: 300;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .dialer-key:hover,
+      .dialer-clear:hover {
+        background: #45454b;
+      }
+
+      .dialer-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        margin-top: 18px;
+      }
+
+      .dialer-call,
+      .dialer-clear {
+        height: 58px;
+        border-radius: 999px;
+      }
+
+      .dialer-call {
+        width: 58px;
+        background: #28c840;
+        display: grid;
+        place-items: center;
+      }
+
+      .dialer-call:hover {
+        background: #34d64d;
+      }
+
+      .dialer-call .action-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .dialer-clear {
+        width: 58px;
+        background: transparent;
+        display: grid;
+        place-items: center;
+      }
+
+      .dialer-clear .action-icon {
+        width: 24px;
+        height: 24px;
+        color: #bdbdc2;
+      }
+
+      .phone-home-indicator {
+        width: 108px;
+        height: 4px;
+        border-radius: 999px;
+        margin: 16px auto 0;
+        background: #ffffff;
+        opacity: 0.82;
+      }
+
+      .end-screen {
+        position: fixed;
+        inset: 0;
+        overflow: auto;
+        padding: 28px 16px;
+        background: #020000;
+        color: #ff2a2a;
+        font-family: "LiSu", "STLiti", "SimSun", serif;
+        z-index: 30;
+      }
+
+      .end-screen.hidden {
+        display: none;
+      }
+
+      .end-article {
+        width: min(920px, 100%);
+        margin: 0 auto;
+        border: 1px solid #5d0000;
+        background: #090000;
+        box-shadow: inset 0 0 0 1px #220000;
+      }
+
+      .end-article-head {
+        border-bottom: 1px solid #5d0000;
+        padding: 14px 16px 12px;
+        background: #130000;
+      }
+
+      .end-kicker {
+        color: #b90000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+
+      .end-article h1 {
+        margin: 8px 0 6px;
+        color: #ff1f1f;
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+
+      .end-dek {
+        margin: 0;
+        color: #d36b6b;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .end-article-body {
+        padding: 16px;
+        color: #f0b3b3;
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .end-article-body p {
+        margin: 0 0 14px;
+      }
+
+      .end-timeline {
+        margin: 10px 0 16px;
+        border-top: 1px solid #4f0000;
+        border-bottom: 1px solid #4f0000;
+        padding: 12px 0;
+      }
+
+      .end-entry {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #370000;
+      }
+
+      .end-entry:last-child {
+        border-bottom: 0;
+      }
+
+      .end-date {
+        color: #ff4545;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .end-summary {
+        color: #f4d6d6;
+      }
+
+      .end-note {
+        margin: 0;
+        color: #8d3e3e;
+        font-size: 13px;
+      }
+
+      body.is-ending .stage3-shell,
+      body.is-ending .terminal-notice,
+      body.is-ending .terminal-chat,
+      body.is-ending .permission-prompt,
+      body.is-ending .dialer-modal {
+        display: none;
       }
 
       .stage3-footer {
@@ -185,10 +683,6 @@
       }
 
       @media (max-width: 840px) {
-        .stage3-main {
-          grid-template-columns: 1fr;
-        }
-
         .module-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -199,17 +693,125 @@
       }
 
       @media (max-width: 520px) {
+        .stage3-shell {
+          width: calc(100% - 16px);
+          min-height: calc(100vh - 16px);
+          margin: 8px auto;
+        }
+
+        .stage3-main {
+          padding: 8px;
+        }
+
         .title-row {
           align-items: flex-start;
           flex-direction: column;
+          gap: 8px;
+          padding: 11px 12px 9px;
+        }
+
+        .title-row h1 {
+          font-size: 23px;
         }
 
         .operator {
           white-space: normal;
         }
 
+        .purchase-record {
+          grid-template-columns: 1fr;
+        }
+
+        .camera-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .camera-item {
+          min-height: 82px;
+        }
+
+        .camera-frame {
+          min-height: 220px;
+          padding: 8px;
+        }
+
+        .terminal-notice {
+          top: 12px;
+          right: 12px;
+          max-width: calc(100vw - 24px);
+          font-size: 16px;
+        }
+
+        .terminal-chat {
+          top: 72px;
+          right: 12px;
+          width: calc(100vw - 24px);
+        }
+
+        .permission-prompt {
+          top: 12px;
+          left: 12px;
+          width: calc(100vw - 24px);
+        }
+
+        .dialer-modal {
+          width: calc(100vw - 22px);
+          border-radius: 26px;
+          padding: 10px;
+        }
+
+        .phone-screen {
+          border-radius: 20px;
+          padding: 9px 12px 14px;
+        }
+
+        .phone-sensors {
+          width: 56px;
+        }
+
+        .dialer-screen {
+          min-height: 76px;
+          margin: 12px 0 10px;
+        }
+
+        .dialer-number {
+          font-size: 32px;
+        }
+
+        .dialer-grid {
+          gap: 10px;
+        }
+
+        .dialer-key {
+          width: min(58px, 17vw);
+          height: min(58px, 17vw);
+          font-size: 24px;
+        }
+
+        .dialer-actions {
+          margin-top: 14px;
+        }
+
         .module-grid {
           grid-template-columns: 1fr;
+        }
+
+        .end-screen {
+          padding: 12px 8px 18px;
+        }
+
+        .end-article h1 {
+          font-size: 22px;
+        }
+
+        .end-article-body {
+          padding: 12px;
+          font-size: 15px;
+        }
+
+        .end-entry {
+          grid-template-columns: 1fr;
+          gap: 4px;
         }
       }
     </style>
@@ -219,7 +821,7 @@
       <header class="stage3-header">
         <div class="title-row">
           <h1>海州法律社会科学学院 监控后台</h1>
-          <div class="operator">当前用户：a00013　权限：临时后台访问</div>
+          <div class="operator">当前用户：a00013 图建平　权限：临时后台访问</div>
         </div>
         <div class="status-line">
           <span>系统状态：旧版接入</span>
@@ -257,21 +859,9 @@
               <span class="module-name">自动打卡记录</span>
               <span class="module-code">CLOCK_TRACE</span>
             </button>
-            <button class="module-tile" type="button" data-module="library">
-              <span class="module-name">图书馆摄像</span>
-              <span class="module-code">LIB_CAM_03</span>
-            </button>
-            <button class="module-tile" type="button" data-module="legacy">
-              <span class="module-name">旧系统同步</span>
-              <span class="module-code">LEGACY_SYNC</span>
-            </button>
             <button class="module-tile" type="button" data-module="permission">
               <span class="module-name">权限管理</span>
               <span class="module-code">AUTH_TABLE</span>
-            </button>
-            <button class="module-tile" type="button" data-module="exception">
-              <span class="module-name">异常名单</span>
-              <span class="module-code">WATCH_LIST</span>
             </button>
             <button class="module-tile" type="button" data-module="backup">
               <span class="module-name">数据备份</span>
@@ -284,91 +874,327 @@
           </div>
         </section>
 
-        <aside class="detail-panel" aria-live="polite">
-          <div class="panel-head">模块状态</div>
-          <div class="detail-body" id="moduleDetail"></div>
-        </aside>
+        <section id="monitorList" class="detail-panel hidden" aria-label="监控查看">
+          <div class="detail-toolbar">
+            <h2>监控查看 / 摄像头列表</h2>
+            <button class="back-button" type="button" data-back="modules">返回</button>
+          </div>
+          <div class="camera-list">
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控1</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控2</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button id="camera3Button" class="camera-item is-online" type="button">
+              <span class="camera-name">监控3</span>
+              <span class="camera-status">正在工作</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控4</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控5</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控6</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控7</span>
+              <span class="camera-status">已停机</span>
+            </button>
+            <button class="camera-item" type="button" disabled>
+              <span class="camera-name">监控8</span>
+              <span class="camera-status">已停机</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="camera3View" class="detail-panel hidden" aria-label="监控3实时画面">
+          <div class="detail-toolbar">
+            <h2>监控查看 / 监控3</h2>
+            <button class="back-button" type="button" data-back="monitor">返回</button>
+          </div>
+          <h2 class="camera-title">监控3实时画面</h2>
+          <div class="camera-frame">
+            <img
+              class="camera-feed"
+              src="camera3.png"
+              alt="监控3实时画面"
+            />
+          </div>
+        </section>
+
+        <section id="purchaseDetail" class="detail-panel hidden" aria-label="采购管理详情">
+          <div class="detail-toolbar">
+            <h2>采购管理 / 申请记录</h2>
+            <button class="back-button" type="button" data-back="modules">返回</button>
+          </div>
+          <div class="purchase-record">
+            <div class="record-label">采购内容</div>
+            <div class="record-value">隔音板、吸音棉</div>
+            <div class="record-label">申请提交日期</div>
+            <div class="record-value">2011-8-17</div>
+            <div class="record-label">申请人</div>
+            <div class="record-value">图建平</div>
+            <div class="record-label">采购原因</div>
+            <div class="record-value">材料用于建设图书馆“阅读亭”</div>
+            <div class="record-label">财务意见</div>
+            <div class="record-value">申请数量多于常规用途。是否有除阅读亭建设外的其他用途？</div>
+            <div class="record-label">申请人回复（已编辑）</div>
+            <div class="record-value">图书馆阅读亭使用学生较多，需备齐材料防止损坏。<del>多余材料放在图书馆三楼储藏室中。</del></div>
+          </div>
+          <p class="approval-result">申请已通过</p>
+        </section>
       </main>
 
       <footer class="stage3-footer">Haizhou Law & Social Sciences College Internal Monitor Backend / Build 2009.11.03 / Do not copy screen content.</footer>
     </div>
+    <div id="terminalNotice" class="terminal-notice" role="status">您有一条来自其他终端的消息</div>
+    <div id="terminalChat" class="terminal-chat hidden" role="dialog" aria-label="来自其他终端的消息">
+      <div class="chat-titlebar">message.log</div>
+      <div id="chatLog" class="chat-log"></div>
+    </div>
+    <div id="locationPrompt" class="permission-prompt hidden" role="dialog" aria-label="定位权限请求">
+      <div class="permission-body">当前网站正在请求你的定位权限</div>
+      <div class="permission-actions">
+        <button id="closeLocationPrompt" class="permission-close" type="button">关闭</button>
+      </div>
+    </div>
+    <div id="cameraPrompt" class="permission-prompt hidden" role="dialog" aria-label="摄像头请求">
+      <div class="permission-body">当前网站正在打开摄像头…</div>
+      <div class="permission-actions">
+        <button id="closeCameraPrompt" class="permission-close" type="button">关闭</button>
+      </div>
+    </div>
+    <div id="dialerModal" class="dialer-modal hidden" role="dialog" aria-label="紧急拨号">
+      <div class="phone-screen">
+        <div class="phone-status" aria-hidden="true">
+          <span>09:41</span>
+          <span class="phone-sensors"></span>
+          <span class="phone-status-icons">
+            <svg class="phone-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="base">
+                <path d="M4.5 18.25h15"/>
+                <path d="M6.5 15.75v2.5"/>
+                <path d="M10 12.75v5.5"/>
+                <path d="M13.5 9.75v8.5"/>
+                <path d="M17 6.75v11.5"/>
+              </g>
+            </svg>
+            <svg class="phone-battery-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="base">
+                <rect x="2.75" y="7" width="17.5" height="10" rx="2.5"/>
+                <path d="M21 10.25h.75c.83 0 1.5.67 1.5 1.5v.5c0 .83-.67 1.5-1.5 1.5H21"/>
+              </g>
+              <g id="detail">
+                <path d="M5.5 10.5h8.5v3H5.5z" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+          </span>
+        </div>
+        <div class="dialer-screen">
+          <div id="dialerWarning" class="dialer-warning"></div>
+          <div id="dialerNumber" class="dialer-number"></div>
+        </div>
+        <div class="dialer-grid" aria-label="数字键盘">
+          <button class="dialer-key" type="button" data-digit="1">1</button>
+          <button class="dialer-key" type="button" data-digit="2">2</button>
+          <button class="dialer-key" type="button" data-digit="3">3</button>
+          <button class="dialer-key" type="button" data-digit="4">4</button>
+          <button class="dialer-key" type="button" data-digit="5">5</button>
+          <button class="dialer-key" type="button" data-digit="6">6</button>
+          <button class="dialer-key" type="button" data-digit="7">7</button>
+          <button class="dialer-key" type="button" data-digit="8">8</button>
+          <button class="dialer-key" type="button" data-digit="9">9</button>
+          <button class="dialer-key" type="button" data-digit="*">*</button>
+          <button class="dialer-key" type="button" data-digit="0">0</button>
+          <button class="dialer-key" type="button" data-digit="#">#</button>
+        </div>
+        <div class="dialer-actions">
+          <button id="dialerCall" class="dialer-call" type="button" aria-label="拨号">
+            <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="base">
+                <path d="M8.2 4.8c.6-.6 1.58-.64 2.21-.09l1.95 1.7c.61.53.75 1.42.34 2.12l-1.01 1.72c-.25.43-.22.97.1 1.36 1 1.22 2.14 2.36 3.36 3.36.4.32.94.35 1.36.1l1.72-1.01c.7-.41 1.59-.27 2.12.34l1.7 1.95c.55.63.51 1.61-.09 2.21l-1.08 1.08c-.73.73-1.81 1.02-2.81.74-2.43-.68-4.71-2.03-6.84-4.16s-3.48-4.41-4.16-6.84c-.28-1 .01-2.08.74-2.81z"/>
+              </g>
+            </svg>
+          </button>
+          <button id="dialerClear" class="dialer-clear" type="button" aria-label="清除">
+            <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="base">
+                <path d="M10.25 5.75h7.5c1.38 0 2.5 1.12 2.5 2.5v7.5c0 1.38-1.12 2.5-2.5 2.5h-7.5a2.5 2.5 0 0 1-1.77-.73l-3.5-3.5a2.5 2.5 0 0 1 0-3.54l3.5-3.5a2.5 2.5 0 0 1 1.77-.73z"/>
+              </g>
+              <g id="detail">
+                <path d="m12.1 10.1 4.3 4.3"/>
+                <path d="m16.4 10.1-4.3 4.3"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="phone-home-indicator" aria-hidden="true"></div>
+      </div>
+    </div>
+    <section id="endScreen" class="end-screen hidden" aria-label="结束页面">
+      <article class="end-article">
+        <header class="end-article-head">
+          <div class="end-kicker">校园旧案追踪</div>
+          <h1>图某某长期侵害案告破　受害人1与受害人2经历浮出水面</h1>
+          <p class="end-dek">警方通报称，案件跨越多年，受害人1自2010年失踪后长期被非法控制，后因营养不良死亡；其子受害人2幸存。2025年，受害人2被人误认作“女鬼”并意外暴露行踪，案件由此进入公众视野。</p>
+        </header>
+        <div class="end-article-body">
+          <p>据调查，2010年10月，受害人1在外出后失联，随后被发现长期被监禁在图书馆3楼一处废弃仓库中。期间，图某某以监控、脚链和家庭威胁等方式持续控制其人身自由，相关行径极为恶劣。</p>
+          <div class="end-timeline" aria-label="案件时间线">
+            <div class="end-entry">
+              <div class="end-date">2010年10月</div>
+              <div class="end-summary">受害人1失踪，被关押在图书馆3楼废弃仓库内。</div>
+            </div>
+            <div class="end-entry">
+              <div class="end-date">2010年10月</div>
+              <div class="end-summary">校长室从行政楼5楼迁至图书馆3楼，表面为办公调整，实际意在掩盖图某某频繁进出图书馆的异常行踪。</div>
+            </div>
+            <div class="end-entry">
+              <div class="end-date">2011年8月</div>
+              <div class="end-summary">受害人1在长期侵害中怀孕并诞下受害人2。虽然被继续关押在储藏室附近，但婴儿哭声仍偶尔被学生听见。</div>
+            </div>
+            <div class="end-entry">
+              <div class="end-date">2011年9月</div>
+              <div class="end-summary">学校建设阅读室并采购防噪材料，实际用途被指与掩盖婴儿哭声有关。受害人1在闭馆后曾被允许短暂活动，但仍长期佩戴脚链并遭威胁。</div>
+            </div>
+            <div class="end-entry">
+              <div class="end-date">2020年3月</div>
+              <div class="end-summary">图某某因疫情隔离两周，受害人1则因长期虐待和营养匮乏体质虚弱，最终将剩余食物留给受害人2后死亡。</div>
+            </div>
+            <div class="end-entry">
+              <div class="end-date">2025年10月</div>
+              <div class="end-summary">受害人2被目击时已15岁，因外形与母亲失踪时年纪相近，一度被误认为是同一“女鬼”。</div>
+            </div>
+          </div>
+          <p>目前，案件相关细节仍在进一步核查中。记者注意到，图某某相关行踪、学校内部办公调整及图书馆改造过程存在明显异常，相关部门后续应依法依规公开说明，回应社会关切。</p>
+          <p class="end-note">结束页面 / 新闻简报归档稿</p>
+        </div>
+      </article>
+    </section>
 
     <script>
-      const moduleDetails = {
-        purchase: {
-          title: "采购管理",
-          lines: ["采购系统只保留文本索引。", "最近一次登记：图书馆设备更新。", "状态：只读。"],
-          log: "[PROC] pending record: 4\n[PROC] red stamp missing\n[PROC] attachment path invalid",
-        },
-        monitor: {
-          title: "监控查看",
-          lines: ["摄像头列表读取中。", "部分画面无法同步。", "请勿在非授权时间段访问旧画面。"],
-          log: "[CAM] lib_03 connected\n[CAM] lib_04 no signal\n[CAM] playground_north denied",
-        },
-        log: {
-          title: "访问日志",
-          lines: ["旧版系统仍在记录异常访问。", "爬虫、模拟登录、自动打卡均会被归入异常。"],
-          log: "[LOG] a00013 authenticated\n[LOG] legacy page opened\n[LOG] auto-check pattern: suspected",
-        },
-        students: {
-          title: "师生档案",
-          lines: ["档案库未完成迁移。", "姓名、用户ID、照片编号可查询。", "部分记录被上级锁定。"],
-          log: "[DATA] index damaged\n[DATA] row 114514 hidden\n[DATA] query must be manual",
-        },
-        notice: {
-          title: "系统公告",
-          lines: ["公告模块可读取，不可修改。", "最新公告由行政处统一发布。"],
-          log: "[NOTICE] old policy retained\n[NOTICE] principal report channel active",
-        },
-        clock: {
-          title: "自动打卡记录",
-          lines: ["自动打卡行为已被禁止。", "所有旧系统打卡记录将与访问日志合并审查。"],
-          log: "[CLOCK] script signature found\n[CLOCK] repeated request interval: 2s\n[CLOCK] report queue ready",
-        },
-        library: {
-          title: "图书馆摄像",
-          lines: ["三楼阅读区画面不稳定。", "夜间片段仅显示时间戳。", "不要长时间停留在同一画面。"],
-          log: "[LIB] camera_3f status: red\n[LIB] infant audio marker: false\n[LIB] archive frame missing",
-        },
-        legacy: {
-          title: "旧系统同步",
-          lines: ["旧系统同步服务已原则上关闭。", "仍有少量缓存被保留用于核查。"],
-          log: "[SYNC] remote address masked\n[SYNC] cache found\n[SYNC] manual recovery required",
-        },
-        permission: {
-          title: "权限管理",
-          lines: ["当前用户具备临时访问权限。", "权限表由校长室与行政处共同锁定。"],
-          log: "[AUTH] current: temporary\n[AUTH] write permission: no\n[AUTH] root account unavailable",
-        },
-        exception: {
-          title: "异常名单",
-          lines: ["异常名单会自动归档。", "频繁检索旧系统入口的账号将被标红。"],
-          log: "[WATCH] pending user count: 13\n[WATCH] crawler keyword hit\n[WATCH] export disabled",
-        },
-        backup: {
-          title: "数据备份",
-          lines: ["备份文件年代较久。", "请勿尝试批量下载。", "损坏文件仍可能保留有效文本。"],
-          log: "[BACKUP] 2010_full.zip damaged\n[BACKUP] 2014_delta.tmp exists\n[BACKUP] restore assistant required",
-        },
-        mail: {
-          title: "校长信箱",
-          lines: ["信箱接口仅显示标题。", "正文内容已被隐藏。", "部分邮件在夜间自动重排。"],
-          log: "[MAIL] inbox locked\n[MAIL] unread: 1\n[MAIL] sender field corrupted",
-        },
-      };
-
       const moduleGrid = document.querySelector("#moduleGrid");
-      const moduleDetail = document.querySelector("#moduleDetail");
+      const modulePanel = document.querySelector(".module-panel");
+      const purchaseDetail = document.querySelector("#purchaseDetail");
+      const monitorList = document.querySelector("#monitorList");
+      const camera3View = document.querySelector("#camera3View");
+      const camera3Button = document.querySelector("#camera3Button");
+      const terminalNotice = document.querySelector("#terminalNotice");
+      const terminalChat = document.querySelector("#terminalChat");
+      const chatLog = document.querySelector("#chatLog");
+      const locationPrompt = document.querySelector("#locationPrompt");
+      const cameraPrompt = document.querySelector("#cameraPrompt");
+      const closeLocationPrompt = document.querySelector("#closeLocationPrompt");
+      const closeCameraPrompt = document.querySelector("#closeCameraPrompt");
+      const dialerModal = document.querySelector("#dialerModal");
+      const dialerNumber = document.querySelector("#dialerNumber");
+      const dialerWarning = document.querySelector("#dialerWarning");
+      const dialerKeys = document.querySelectorAll("[data-digit]");
+      const dialerCall = document.querySelector("#dialerCall");
+      const dialerClear = document.querySelector("#dialerClear");
+      const endScreen = document.querySelector("#endScreen");
+      const backButtons = document.querySelectorAll("[data-back]");
+      let cameraNoticeTimer = null;
+      let chatMessageTimers = [];
+      let systemPromptTimer = null;
+      let dialerValue = "";
+      const panels = [modulePanel, purchaseDetail, monitorList, camera3View];
 
-      function renderModuleDetail(moduleId) {
-        const detail = moduleDetails[moduleId];
-        if (!detail) return;
+      function showPanel(panel) {
+        panels.forEach((item) => item.classList.add("hidden"));
+        panel.classList.remove("hidden");
+      }
 
-        moduleDetail.innerHTML = `
-          <h2 class="detail-title">${detail.title}</h2>
-          ${detail.lines.map((line) => `<p>${line}</p>`).join("")}
-          <div class="log-box">${detail.log}</div>
-        `;
+      function clearChatTimers() {
+        chatMessageTimers.forEach((timer) => clearTimeout(timer));
+        chatMessageTimers = [];
+      }
+
+      function clearSystemPrompts() {
+        clearTimeout(systemPromptTimer);
+        locationPrompt.classList.add("hidden");
+        cameraPrompt.classList.add("hidden");
+        dialerModal.classList.add("hidden");
+      }
+
+      function clearChatMessages() {
+        clearChatTimers();
+        chatLog.innerHTML = "";
+        terminalChat.classList.add("hidden");
+        clearSystemPrompts();
+      }
+
+      function showModuleGrid() {
+        clearTimeout(cameraNoticeTimer);
+        terminalNotice.classList.remove("is-visible");
+        clearChatMessages();
+        showPanel(modulePanel);
+      }
+
+      function showMonitorList() {
+        clearTimeout(cameraNoticeTimer);
+        terminalNotice.classList.remove("is-visible");
+        clearChatMessages();
+        showPanel(monitorList);
+      }
+
+      function showCamera3View() {
+        showPanel(camera3View);
+        terminalNotice.classList.remove("is-visible");
+        clearChatMessages();
+        clearTimeout(cameraNoticeTimer);
+        cameraNoticeTimer = setTimeout(() => {
+          terminalNotice.classList.add("is-visible");
+        }, 3000);
+      }
+
+      function appendChatMessage(text) {
+        const line = document.createElement("p");
+        line.className = "chat-line";
+        line.textContent = text;
+        chatLog.append(line);
+      }
+
+      function openTerminalChat() {
+        terminalChat.classList.remove("hidden");
+        chatLog.innerHTML = "";
+        clearSystemPrompts();
+        clearChatTimers();
+        chatMessageTimers = [
+          setTimeout(() => appendChatMessage("你是谁？"), 0),
+          setTimeout(() => appendChatMessage("为什么你能访问终端？？"), 500),
+          setTimeout(() => appendChatMessage("你是谁？？？？"), 1000),
+          setTimeout(() => appendChatMessage("我知道你是谁，也知道你在哪"), 2000),
+          setTimeout(() => locationPrompt.classList.remove("hidden"), 3000),
+        ];
+      }
+
+      function updateDialerDisplay() {
+        dialerNumber.textContent = dialerValue;
+      }
+
+      function openDialer() {
+        dialerValue = "";
+        dialerWarning.textContent = "";
+        updateDialerDisplay();
+        dialerModal.classList.remove("hidden");
+      }
+
+      function showEndScreen() {
+        clearTimeout(cameraNoticeTimer);
+        clearChatMessages();
+        document.body.classList.add("is-ending");
+        setTimeout(() => {
+          endScreen.classList.remove("hidden");
+        }, 260);
       }
 
       moduleGrid.addEventListener("click", (event) => {
@@ -377,10 +1203,63 @@
 
         moduleGrid.querySelectorAll(".module-tile").forEach((item) => item.classList.remove("active"));
         tile.classList.add("active");
-        renderModuleDetail(tile.dataset.module);
+
+        if (tile.dataset.module === "purchase") {
+          showPanel(purchaseDetail);
+        }
+
+        if (tile.dataset.module === "monitor") {
+          showMonitorList();
+        }
       });
 
-      renderModuleDetail("purchase");
+      camera3Button.addEventListener("click", showCamera3View);
+      terminalNotice.addEventListener("click", openTerminalChat);
+      closeLocationPrompt.addEventListener("click", () => {
+        locationPrompt.classList.add("hidden");
+        clearTimeout(systemPromptTimer);
+        systemPromptTimer = setTimeout(() => {
+          cameraPrompt.classList.remove("hidden");
+        }, 2000);
+      });
+      closeCameraPrompt.addEventListener("click", () => {
+        cameraPrompt.classList.add("hidden");
+        openDialer();
+      });
+
+      dialerKeys.forEach((key) => {
+        key.addEventListener("click", () => {
+          dialerValue += key.dataset.digit;
+          dialerWarning.textContent = "";
+          updateDialerDisplay();
+        });
+      });
+
+      dialerClear.addEventListener("click", () => {
+        dialerValue = "";
+        dialerWarning.textContent = "";
+        updateDialerDisplay();
+      });
+
+      dialerCall.addEventListener("click", () => {
+        if (dialerValue === "110") {
+          showEndScreen();
+          return;
+        }
+
+        dialerWarning.textContent = "无信号，仅紧急拨号可用";
+      });
+
+      backButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.back === "monitor") {
+            showMonitorList();
+            return;
+          }
+
+          showModuleGrid();
+        });
+      });
     </script>
   </body>
 </html>

@@ -651,10 +651,16 @@
       }
 
       @media (max-width: 620px) {
+        .system-shell {
+          width: calc(100% - 16px);
+          margin: 8px auto 18px;
+        }
+
         .brand-row {
           align-items: flex-start;
           flex-direction: column;
           gap: 6px;
+          padding: 11px 12px 9px;
         }
 
         .brand-actions {
@@ -669,20 +675,80 @@
 
         .content-grid {
           grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 10px;
         }
 
-        .post-row {
+        .search-section {
+          padding: 10px;
+        }
+
+        .search-form {
+          grid-template-columns: 1fr;
+        }
+
+        .post-row,
+        .file-row,
+        .announcement-row {
           grid-template-columns: 1fr;
           gap: 4px;
         }
 
+        .thread {
+          width: calc(100% - 16px);
+          margin: 8px auto;
+        }
+
+        .thread h1 {
+          font-size: 17px;
+        }
+
         .post-shell {
-          grid-template-columns: 1fr;
+          grid-template-columns: 86px minmax(0, 1fr);
         }
 
         .user-card {
-          border-right: 0;
-          border-bottom: 1px solid #d3dae5;
+          border-right: 1px solid #d3dae5;
+          border-bottom: 0;
+          min-height: 104px;
+          padding: 8px 5px 24px;
+        }
+
+        .role-badge {
+          padding: 1px 5px;
+          font-size: 11px;
+        }
+
+        .avatar {
+          width: 44px;
+          height: 44px;
+          margin-bottom: 6px;
+        }
+
+        .avatar svg {
+          width: 34px;
+          height: 34px;
+        }
+
+        .username {
+          font-size: 12px;
+        }
+
+        .user-id,
+        .floor-label {
+          font-size: 10px;
+        }
+
+        .date-table {
+          grid-template-columns: 64px minmax(0, 1fr);
+        }
+
+        .date-table span {
+          padding: 5px 6px;
+        }
+
+        .body {
+          padding: 8px 9px;
         }
       }
     </style>
@@ -703,7 +769,7 @@
           <a href="#">资源目录</a>
           <a href="#">用户信息</a>
           <a href="#">帮助</a>
-          <span class="nav-warning">旧版系统已原则上禁止访问！</span>
+          <span class="nav-warning">旧版系统已原则上禁止访问！仅校长办公室有手动更新权限！</span>
         </nav>
       </header>
 
@@ -811,6 +877,92 @@
           ],
           replies: [],
         },
+        "2-1-10": {
+          devId: "2-1-10",
+          type: "公告",
+          id: "2-1-10",
+          title: "关于外省返校人员疫情防控隔离观察的通知",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2020-03-12 09:00",
+          body: [
+            "各位师生：",
+            "根据学校疫情防控工作安排，2020年3月起，凡从外省进入学校的师生、工作人员及相关来访人员，入校前须主动向所在单位报备行程信息，并按要求完成两周隔离观察。",
+            "隔离观察期间，应每日如实报告体温及健康状况，不得擅自进入教学楼、图书馆、食堂、宿舍等人员密集区域。出现发热、咳嗽等异常情况的，应第一时间联系校医务室及所在单位负责人。",
+            "未完成隔离观察或未按规定报备者，原则上不得进入校园。请各单位严格落实管理责任，做好人员登记、健康监测和信息报送工作。",
+            "海州法律社会科学学院疫情防控工作小组",
+            "2020年3月12日",
+          ],
+          replies: [],
+        },
+        "2-1-11": {
+          devId: "2-1-11",
+          type: "论坛帖",
+          id: "2-1-11",
+          title: "关于我校学生失踪的公告",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2010-10-18 14:30",
+          body: [
+            "2010年10月，我校学生张婷婷在从寝室外出自习后失踪。事件发生后，学校高度重视，已第一时间配合公安机关开展相关工作，目前警方已经立案调查。",
+            "副校长图教授表示，学校将全力配合警方调查，持续做好信息核查、情况报送和有关处置工作，切实维护校园安全稳定。",
+            "学校同时要求各院系进一步抓好学生安全工作，加强日常去向管理和信息报备。学生如需出校，应及时向辅导员说明情况并履行报备手续，避免出现信息中断、联络不畅等问题。",
+            "请广大师生不信谣、不传谣，一切情况以公安机关和学校正式通报为准。",
+          ],
+          replies: [],
+        },
+        "2-1-12": {
+          devId: "2-1-12",
+          type: "论坛帖",
+          id: "2-1-12",
+          title: "关于失踪学生张婷婷有关情况的通报",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2020-04-03 10:20",
+          body: [
+            "2020年3月下旬，警方接到市民通报，经确认发现遗体为2010年失踪的我校学生张婷婷。经初步勘验，其体表无明显开放性外伤，但存在大量长期击打形成的淤青及被侵犯痕迹。",
+            "根据目前掌握情况，张婷婷死因为营养不良。案件后续情况仍在进一步调查核实中，相关结论以公安机关正式发布信息为准。",
+            "学校对此高度重视，已第一时间配合公安机关开展后续工作，并同步做好校内信息统计、心理安抚和安全教育等相关事项。",
+            "学校将继续坚持生命至上、安全第一原则，进一步压实学生安全管理责任，持续完善校园安全工作机制，切实维护正常教学生活秩序。",
+          ],
+          replies: [
+            { author: "", userId: "", repliedAt: "",body: ["管理员已开启评论精选"]},
+          ],
+        },
+        "2-1-13": {
+          devId: "2-1-13",
+          type: "论坛帖",
+          id: "2-1-13",
+          title: "【求助】副校长办公室在哪？",
+          author: "一生一世海院人",
+          userId: "9871263549",
+          postedAt: "2010-11-19 10:03",
+          body: [
+            "1楼喂度娘",
+            "如题，我怎么在行政楼找了半天没找到副校长办公室啊？",
+          ],
+          replies: [
+            {
+              author: "一生一世海院人",
+              userId: "6472039185",
+              repliedAt: "2010-11-19 10:18",
+              body: ["上个月底搬到图书馆3楼了23333"],
+            },
+            {
+              author: "一生一世海院人",
+              userId: "9871263549",
+              repliedAt: "2010-11-19 10:26",
+              body: [">>谢谢！"],
+              ownerReply: true,
+            },
+            {
+              author: "一生一世海院人",
+              userId: "8029461735",
+              repliedAt: "2023-10-15 19:00",
+              body: ["没想到副校长变校长了，办公室还一直在图书馆3楼（我是不是挖坟了）"],
+            },
+          ],
+        },
         "2-1-2": {
           devId: "2-1-2",
           type: "论坛帖",
@@ -821,7 +973,7 @@
           postedAt: "2010-12-05 21:43",
           body: ["快闭馆的时候看到窗边好像有个20岁左右的女生。准备走的时候想去楼上看看是谁这么晚还在三楼，结果走到楼上发现根本没人……TAT"],
           replies: [
-            { author: "一生一世海院人", userId: "5902746138", repliedAt: "2010-12-05 21:51", body: ["握爪 我在图书馆听到过楼上有女生喊救命的声音 (￣(工)￣)"] },
+            { author: "一生一世海院人", userId: "5902746138", repliedAt: "2010-12-05 21:51", body: ["握草 我在图书馆听到过楼上有女生喊救命的声音 (￣(工)￣)"] },
             { author: "一生一世海院人", userId: "1847392056", repliedAt: "2010-12-05 22:04", body: ["楼主楼上泥萌垢了…楼上的人刚好走了呗，这都能水贴"] },
             { author: "一生一世海院人", userId: "4829105736", repliedAt: "2010-12-05 22:12", body: [">>2楼 但是图书馆只有一个楼梯，我全程都看着楼梯啊，鸭梨山大有木有"], ownerReply: true },
           ],
@@ -841,6 +993,9 @@
             { author: "一生一世海院人", userId: "6183049275", repliedAt: "2025-12-18 20:45", body: ["我听我哥说十几年前好像图书馆真的闹过鬼诶，好像也是年轻女生。虽然最近没怎么听说了"] },
             { author: "一生一世海院人", userId: "9031728465", repliedAt: "2025-12-18 20:52", body: [">>3楼 差不多得了 都过了十几年了鬼也不长长大吗  来点有创意的行不行 真闹麻了"] },
             { author: "一生一世海院人", userId: "6183049275", repliedAt: "2025-12-18 20:58", body: [">>4楼 我服了，又不是我看到的鬼你跟我说有什么用，去和楼主说啊"] },
+            { author: "一生一世海院人", userId: "7304819265", repliedAt: "2025-12-19 10:38", body: [">>3楼 会不会是一直有一个人被关在图书馆三楼关了十几年啊？"], ownerReply: true  },
+            { author: "一生一世海院人", userId: "6183049275", repliedAt: "2025-12-19 12:56", body: [">>6楼 绷不住了 一个人被关了十多年但看起来一直不到二十岁是吧 什么天山童姥"] },
+            { author: "一生一世海院人", userId: "7304819265", repliedAt: "2025-12-19 15:03", body: [">>7楼 。。。你可真会聊天"], ownerReply: true },
           ],
         },
         "2-1-4": {
@@ -872,21 +1027,21 @@
             { author: "一生一世海院人", userId: "7519382604", repliedAt: "2011-09-07 10:20", body: [">>3楼 大师球！"] },
             { author: "一生一世海院人", userId: "2604918375", repliedAt: "2011-09-07 17:22", body: [">>3楼 捉"] },
             { author: "一生一世海院人", userId: "9430275816", repliedAt: "2011-09-08 10:30", body: ["哈哈哈，能去拍5集走进科学了"] },
-            { author: "一生一世海院人", userId: "9434452814", repliedAt: "2011-09-08 14:20", body: [">>3楼 惊了 副校长亲自来回复"] },
+            { author: "一生一世海院人", userId: "9434452814", repliedAt: "2011-09-08 14:20", body: [">>3楼 惊了"] },
           ],
         },
         "2-1-6": {
           devId: "2-1-6",
           type: "论坛帖",
           id: "2-1-6",
-          title: "【闲聊】阅读亭真的好有用",
+          title: "【树洞】阅读亭真的好有用",
           author: "一生一世海院人",
           userId: "4185729306",
           postedAt: "2011-09-09 16:18",
-          body: ["如题，lz属于一定要大声读出来才能记住内容的人，但以前在图书馆里都不让大声读书，现在图书馆设置的这个阅读亭真的是帮大忙了QAQ 在里面大声读书都不会吵到别人"],
+          body: ["如题，lz属于一定要大声读出来才能记住内容的人，但以前在图书馆里都不让大声读书，现在图书馆设置的这个阅读亭真的是帮大忙了QAQ 在里面不管多大声读书都不会吵到别人"],
           replies: [
-            { author: "一生一世海院人", userId: "5728391046", repliedAt: "2011-09-09 16:20", body: ["感谢李副校长提议"] },
-            { author: "一生一世海院人", userId: "6804139275", repliedAt: "2011-09-09 16:21", body: ["感谢李副校长提议"] },
+            { author: "一生一世海院人", userId: "5728391046", repliedAt: "2011-09-09 16:20", body: ["感谢图副校长提议"] },
+            { author: "一生一世海院人", userId: "6804139275", repliedAt: "2011-09-09 16:21", body: ["感谢图副校长提议"] },
             { author: "一生一世海院人", userId: "3917502846", repliedAt: "2011-09-09 16:24", body: ["让我来破坏队形！"] },
             { author: "一生一世海院人", userId: "2846195730", repliedAt: "2011-09-09 16:26", body: [">>3楼 强迫症受不了了！"] },
             { author: "一生一世海院人", userId: "1937462058", repliedAt: "2011-09-09 16:28", body: [">>4楼 4楼你也破坏队形了"] },
@@ -1009,16 +1164,22 @@
       const SEARCH_INDEX = {
         野兽: ["post-template"],
         图书馆: ["2-1-1", "2-1-4", "2-1-6", "2-1-7"],
+        疫情: ["2-1-10"],
+        隔离: ["2-1-10"],
+        外省: ["2-1-10"],
+        失踪: ["2-1-11", "2-1-12"],
+        张婷婷: ["2-1-11", "2-1-12"],
+        图建平: ["2-1-11", "2-1-12", "2-1-9", "2-1-13"],
+        副校长: ["2-1-11", "2-1-6", "2-1-13"],
         鬼: ["2-1-2", "2-1-3", "2-1-5"],
         闹鬼: ["2-1-2", "2-1-3", "2-1-5"],
         女鬼: ["2-1-2", "2-1-3"],
         婴儿: ["2-1-5"],
         小孩: ["2-1-5"],
         哭: ["2-1-5"],
-        校长: ["2-1-6", "2-1-9"],
-        副校长: ["2-1-6"],
-        李校长: ["2-1-6"],
-        李副校长: ["2-1-6"],
+        校长: ["2-1-6", "2-1-9", "2-1-13"],
+        图校长: ["2-1-6", "2-1-13"],
+        图副校长: ["2-1-6","2-1-9","2-1-11","2-1-13"],
         喜报: ["2-1-9"],
         打卡: ["2-1-8-7", "2-1-8-6", "2-1-8-5", "2-1-8-4", "2-1-8-3", "2-1-8-2", "2-1-8-1"],
       };
@@ -1041,6 +1202,8 @@
 
       const searchForm = document.querySelector("#searchForm");
       const searchInput = document.querySelector("#searchInput");
+      const searchTitle = document.querySelector(".search-title");
+      const searchHelp = document.querySelector(".search-help");
       const resultSummary = document.querySelector("#resultSummary");
       const results = document.querySelector("#results");
       const navLinks = document.querySelectorAll("[data-nav]");
@@ -1058,6 +1221,15 @@
       const LOGIN_USER_ID = "a00013";
       const LOGIN_PASSWORD = "tujianping";
       const LOGIN_SUCCESS_PAGE = "./stage3.html";
+
+      function getSearchMatches(keyword) {
+        if (!keyword) return { posts: [], files: [] };
+
+        return {
+          posts: (SEARCH_INDEX[keyword] || []).map((id) => POSTS[id]).filter(Boolean),
+          files: (FILE_SEARCH_INDEX[keyword] || []).map((id) => FILES[id]).filter(Boolean),
+        };
+      }
 
       function renderResults(posts, keyword, files = []) {
         if (!keyword) {
@@ -1118,19 +1290,17 @@
       }
 
       function showSearchView() {
-        document.querySelector(".search-title").textContent = "旧版论坛帖子检索";
-        document.querySelector(".search-help").textContent =
-          "输入完整关键词后点击搜索。旧系统不支持全文检索，仅返回归档索引中仍可读取的帖子条目。";
+        searchTitle.textContent = "旧版论坛帖子检索";
+        searchHelp.textContent = "输入完整关键词后点击搜索。旧系统不支持全文检索，仅返回归档索引中仍可读取的帖子条目。";
         searchForm.hidden = false;
         const keyword = searchInput.value.trim();
-        const posts = keyword ? (SEARCH_INDEX[keyword] || []).map((id) => POSTS[id]).filter(Boolean) : [];
-        const files = keyword ? (FILE_SEARCH_INDEX[keyword] || []).map((id) => FILES[id]).filter(Boolean) : [];
+        const { posts, files } = getSearchMatches(keyword);
         renderResults(posts, keyword, files);
       }
 
       function showAnnouncementView() {
-        document.querySelector(".search-title").textContent = "公告";
-        document.querySelector(".search-help").textContent = "旧版系统公告列表。公告也可以通过对应关键词搜索到。";
+        searchTitle.textContent = "公告";
+        searchHelp.textContent = "旧版系统公告列表。公告也可以通过对应关键词搜索到。";
         searchForm.hidden = true;
         renderAnnouncementList();
       }
@@ -1250,8 +1420,7 @@
       searchForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const keyword = searchInput.value.trim();
-        const posts = (SEARCH_INDEX[keyword] || []).map((id) => POSTS[id]).filter(Boolean);
-        const files = (FILE_SEARCH_INDEX[keyword] || []).map((id) => FILES[id]).filter(Boolean);
+        const { posts, files } = getSearchMatches(keyword);
         setActiveNav("search");
         renderResults(posts, keyword, files);
       });
