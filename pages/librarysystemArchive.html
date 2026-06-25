@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>海州法律社会科学学院旧版图书馆信息系统</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        background: #d7dde8;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          linear-gradient(#edf2f8 0, #d7dde8 240px, #c7cfdd 100%),
+          #d7dde8;
+        color: #202020;
+        font-family: "MS PGothic", "SimSun", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .system-shell {
+        width: min(1040px, calc(100% - 28px));
+        margin: 16px auto 28px;
+        border: 1px solid #8b9bb1;
+        background: #f7f8fb;
+        box-shadow: 0 2px 5px rgba(54, 69, 92, 0.26);
+      }
+
+      .topbar {
+        border-bottom: 1px solid #37557a;
+        background: linear-gradient(#355f8f, #1f426b);
+        color: #ffffff;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 16px 11px;
+      }
+
+      .brand-row h1 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .brand-row .system-note {
+        color: #d9e6f7;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .brand-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .login-button {
+        border: 1px solid rgba(255, 255, 255, 0.56);
+        padding: 4px 12px;
+        background: linear-gradient(#f8fbff, #d7e2ef);
+        color: #173b63;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .login-button:hover {
+        background: #ffffff;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.24);
+        background: #e7edf5;
+      }
+
+      .nav-row a {
+        display: block;
+        border-right: 1px solid #b8c3d2;
+        padding: 7px 14px;
+        color: #173b63;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .nav-row a:hover,
+      .nav-row a.active {
+        background: #ffffff;
+        color: #8a0000;
+      }
+
+      .nav-warning {
+        margin-left: auto;
+        padding: 2px 12px 1px;
+        color: #ff0000;
+        font-family: Impact, "Arial Black", "SimHei", sans-serif;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+
+      .notice-strip {
+        padding: 7px 14px;
+        border-bottom: 1px solid #d6c180;
+        background: #fff8d8;
+        color: #5f4a00;
+        font-size: 13px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .side-panel,
+      .main-panel {
+        border: 1px solid #b5becb;
+        background: #ffffff;
+      }
+
+      .panel-title {
+        margin: 0;
+        border-bottom: 1px solid #b5becb;
+        padding: 7px 10px;
+        background: linear-gradient(#f6f8fb, #dfe6ef);
+        color: #243c5a;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .side-list {
+        margin: 0;
+        padding: 8px 10px 10px 24px;
+        color: #333333;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .side-list a {
+        color: #244f82;
+        text-decoration: none;
+      }
+
+      .side-list a:hover {
+        text-decoration: underline;
+      }
+
+      .search-section {
+        padding: 14px;
+      }
+
+      .search-title {
+        margin: 0 0 10px;
+        color: #111111;
+        font-size: 18px;
+      }
+
+      .search-help {
+        margin: 0 0 12px;
+        color: #666666;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .search-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 88px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .search-form input {
+        min-width: 0;
+        border: 1px solid #8c99aa;
+        padding: 8px 9px;
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .search-form button {
+        border: 1px solid #6f7f94;
+        padding: 8px 10px;
+        background: linear-gradient(#ffffff, #d8e0ea);
+        color: #173b63;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .search-form button:hover {
+        background: linear-gradient(#ffffff, #c7d3e4);
+      }
+
+      .result-summary {
+        min-height: 20px;
+        margin: 0 0 8px;
+        color: #555555;
+        font-size: 13px;
+      }
+
+      .results {
+        border-top: 2px solid #6f86a3;
+      }
+
+      .post-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 120px 118px;
+        gap: 10px;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid #d6dce5;
+        padding: 10px 9px;
+        background: #ffffff;
+        color: #222222;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .post-row:nth-child(even) {
+        background: #f6f8fb;
+      }
+
+      .post-row:hover {
+        background: #fffbe8;
+      }
+
+      .post-title {
+        overflow: hidden;
+        color: #003f7f;
+        font-weight: 700;
+        text-decoration: underline;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .post-author,
+      .post-date {
+        color: #666666;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .file-row {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) 110px;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid #d6dce5;
+        padding: 10px 9px;
+        background: #ffffff;
+        color: #222222;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .file-row:hover {
+        background: #fffbe8;
+      }
+
+      .file-icon {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 1px solid #9fb0c5;
+        background: #edf2f8;
+        color: #244f82;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .file-title {
+        overflow: hidden;
+        color: #003f7f;
+        font-weight: 700;
+        text-decoration: underline;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .file-type {
+        color: #666666;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .empty-state {
+        border: 1px solid #d6dce5;
+        padding: 18px 12px;
+        background: #f9fafc;
+        color: #666666;
+        text-align: center;
+      }
+
+      .announcement-list {
+        border-top: 2px solid #6f86a3;
+      }
+
+      .announcement-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px 120px;
+        gap: 10px;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid #d6dce5;
+        padding: 10px 9px;
+        background: #ffffff;
+        color: #222222;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .announcement-row:nth-child(even) {
+        background: #f6f8fb;
+      }
+
+      .announcement-row:hover {
+        background: #fffbe8;
+      }
+
+      .announcement-title {
+        overflow: hidden;
+        color: #8a0000;
+        font-weight: 700;
+        text-decoration: underline;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .announcement-author,
+      .announcement-date {
+        color: #666666;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .footer {
+        padding: 10px 14px;
+        border-top: 1px solid #b5becb;
+        background: #e9eef5;
+        color: #606c7d;
+        font-size: 12px;
+      }
+
+      .thread {
+        width: min(840px, calc(100% - 28px));
+        margin: 18px auto;
+        border: 1px solid #aeb8c7;
+        background: #fff;
+      }
+
+      .thread header {
+        padding: 10px 12px;
+        border-bottom: 1px solid #cbd3df;
+        background: #e6edf6;
+      }
+
+      .thread h1 {
+        margin: 0;
+        color: #003f7f;
+        font-size: 20px;
+        line-height: 1.45;
+      }
+
+      .post-shell {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        border-top: 1px solid #d3dae5;
+      }
+
+      .post-shell.reply {
+        border-top: 3px solid #eef2f7;
+      }
+
+      .user-card {
+        position: relative;
+        border-right: 1px solid #d3dae5;
+        min-height: 118px;
+        padding: 10px 8px 26px;
+        background: #f2f5fa;
+        text-align: center;
+      }
+
+      .role-badge {
+        display: inline-block;
+        margin-bottom: 6px;
+        border: 1px solid #8fa2bb;
+        padding: 2px 7px;
+        background: #fff;
+        color: #284b75;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .reply .role-badge {
+        border-color: #b4bac4;
+        color: #666;
+      }
+
+      .avatar {
+        display: grid;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 7px;
+        place-items: center;
+        border: 1px solid #9fb0c5;
+        background: linear-gradient(#ffffff, #d9e3ef);
+      }
+
+      .avatar svg {
+        width: 42px;
+        height: 42px;
+        filter: blur(0.45px);
+        opacity: 0.68;
+      }
+
+      .username {
+        color: #003f7f;
+        font-size: 13px;
+        font-weight: 700;
+        word-break: break-all;
+      }
+
+      .user-id {
+        margin-top: 3px;
+        color: #888;
+        font-size: 11px;
+      }
+
+      .floor-label {
+        position: absolute;
+        bottom: 6px;
+        left: 8px;
+        color: #777;
+        font-size: 12px;
+      }
+
+      .post-content {
+        min-width: 0;
+      }
+
+      .date-table {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        border-bottom: 1px solid #d3dae5;
+        background: #fbfcfe;
+        color: #555;
+        font-size: 12px;
+      }
+
+      .date-table span {
+        padding: 5px 8px;
+      }
+
+      .date-table span:nth-child(odd) {
+        background: #edf2f8;
+        color: #333;
+        font-weight: 700;
+      }
+
+      .body {
+        padding: 10px 12px;
+        line-height: 1.7;
+      }
+
+      .body p {
+        margin: 0 0 8px;
+      }
+
+      .body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .post-image {
+        margin: 12px 0 4px;
+      }
+
+      .post-image img {
+        display: block;
+        max-width: 100%;
+        border: 1px solid #c9d2df;
+        background: #f7f7f7;
+      }
+
+      .post-image figcaption {
+        margin-top: 6px;
+        color: #777;
+        font-size: 12px;
+      }
+
+      .image-modal {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: rgba(17, 24, 39, 0.62);
+        z-index: 20;
+      }
+
+      .image-modal.hidden {
+        display: none;
+      }
+
+      .image-window {
+        width: min(860px, 96vw);
+        max-height: 90vh;
+        border: 1px solid #73839b;
+        background: #f7f8fb;
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.38);
+      }
+
+      .image-window-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 10px;
+        border-bottom: 1px solid #b5becb;
+        background: linear-gradient(#f6f8fb, #dfe6ef);
+        color: #243c5a;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .image-close {
+        border: 1px solid #8c99aa;
+        background: #ffffff;
+        color: #111111;
+        cursor: pointer;
+      }
+
+      .image-window-body {
+        max-height: calc(90vh - 42px);
+        overflow: auto;
+        padding: 12px;
+        background: #ffffff;
+      }
+
+      .image-preview-frame {
+        display: block;
+        width: 100%;
+        height: min(72vh, 760px);
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+      }
+
+      .login-modal {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: rgba(17, 24, 39, 0.52);
+        z-index: 30;
+      }
+
+      .login-modal.hidden {
+        display: none;
+      }
+
+      .login-window {
+        width: min(360px, 94vw);
+        border: 1px solid #6f7f94;
+        background: #f7f8fb;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.34);
+      }
+
+      .login-window-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 10px;
+        border-bottom: 1px solid #b5becb;
+        background: linear-gradient(#f6f8fb, #dfe6ef);
+        color: #243c5a;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .login-close {
+        border: 1px solid #8c99aa;
+        background: #ffffff;
+        color: #111111;
+        cursor: pointer;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .login-field {
+        display: grid;
+        gap: 5px;
+        color: #333333;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .login-field input {
+        width: 100%;
+        border: 1px solid #8c99aa;
+        padding: 7px 8px;
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .login-submit {
+        border: 1px solid #6f7f94;
+        padding: 8px 10px;
+        background: linear-gradient(#ffffff, #d8e0ea);
+        color: #173b63;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .login-error {
+        min-height: 18px;
+        margin: 0;
+        color: #d00000;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 620px) {
+        .brand-row {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .brand-actions {
+          align-items: flex-start;
+          flex-direction: column-reverse;
+          gap: 8px;
+        }
+
+        .brand-row .system-note {
+          white-space: normal;
+        }
+
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .post-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+
+        .post-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .user-card {
+          border-right: 0;
+          border-bottom: 1px solid #d3dae5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="system-shell">
+      <header class="topbar">
+        <div class="brand-row">
+          <h1>海州法律社会科学学院 图书馆信息系统</h1>
+          <div class="brand-actions">
+            <span class="system-note">旧版归档环境 / Library System Archive</span>
+            <button id="loginButton" class="login-button" type="button">用户登录</button>
+          </div>
+        </div>
+        <nav class="nav-row" aria-label="主导航">
+          <a class="active" href="#" data-nav="search">论坛检索</a>
+          <a href="#" data-nav="announcements">公告</a>
+          <a href="#">资源目录</a>
+          <a href="#">用户信息</a>
+          <a href="#">帮助</a>
+          <span class="nav-warning">旧版系统已原则上禁止访问！</span>
+        </nav>
+      </header>
+
+      <div class="notice-strip">系统提示：旧版数据仅供校内历史记录查询，部分主题帖已被隐藏或删除。</div>
+
+      <div class="content-grid">
+        <aside class="side-panel">
+          <h2 class="panel-title">论坛分区</h2>
+          <ul class="side-list">
+            <li><a href="#">综合讨论区</a></li>
+            <li><a href="#">图书馆留言板</a></li>
+            <li><a href="#">校园生活</a></li>
+            <li><a href="#">失物招领</a></li>
+            <li><a href="#">系统反馈</a></li>
+          </ul>
+        </aside>
+
+        <main class="main-panel">
+          <section class="search-section">
+            <h2 class="search-title">旧版论坛帖子检索</h2>
+            <p class="search-help">输入完整关键词后点击搜索。旧系统不支持全文检索，仅返回归档索引中仍可读取的帖子条目。</p>
+            <form id="searchForm" class="search-form" autocomplete="off">
+              <input id="searchInput" type="text" placeholder="请输入检索关键词" />
+              <button type="submit">搜索</button>
+            </form>
+            <p id="resultSummary" class="result-summary">等待检索。</p>
+            <div id="results" class="results" aria-live="polite">
+              <div class="empty-state">尚未输入关键词。</div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="footer">Haizhou Faculty of Law and Social Sciences Library System Ver. 2.13.4</footer>
+    </div>
+
+    <div id="imageModal" class="image-modal hidden" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+      <div class="image-window">
+        <div class="image-window-head">
+          <span id="imageModalTitle">图片预览</span>
+          <button id="imageModalClose" class="image-close" type="button">关闭</button>
+        </div>
+        <div class="image-window-body">
+          <iframe id="imageModalFrame" class="image-preview-frame" title="图片预览"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div id="loginModal" class="login-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="login-window">
+        <div class="login-window-head">
+          <span id="loginModalTitle">用户登录</span>
+          <button id="loginClose" class="login-close" type="button">关闭</button>
+        </div>
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <label class="login-field">
+            用户ID
+            <input id="loginUserId" type="text" />
+          </label>
+          <label class="login-field">
+            密码
+            <input id="loginPassword" type="password" />
+          </label>
+          <button class="login-submit" type="submit">登录</button>
+          <p id="loginError" class="login-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const POSTS = {
+        "post-template": {
+          devId: "template",
+          type: "论坛帖",
+          id: "post-template",
+          title: "帖子模板",
+          author: "一生一世海院人",
+          userId: "1145141919",
+          postedAt: "2010-08-10 23:19",
+          body: ["这里是帖子正文区域。后续每个帖子可以替换为独立正文内容。"],
+          replies: [
+            {
+              author: "一生一世海院人",
+              userId: "1145141919",
+              repliedAt: "2010-08-11 00:03",
+              body: ["这里是回复正文区域。后续可以替换为具体回复内容。"],
+            },
+          ],
+        },
+        "2-1-1": {
+          devId: "2-1-1",
+          type: "公告",
+          id: "2-1-1",
+          title: "关于图书馆信息管理系统开放使用的通知",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2008-01-01 09:00",
+          body: [
+            "各位师生：",
+            "图书馆信息管理系统现已开放使用。用户可通过个人账号登录系统后台，发布公告、管理个人数据及查看相关信息。",
+            "学生用户初始密码统一设置为“HFLS+学号”，例如学号为20260001，则密码为HFLS20260001。",
+            "教师用户初始密码统一设置为本人姓名全拼（小写字母，不含空格）。",
+            "为保障账户安全，请首次登录后及时修改密码，并妥善保管个人账号信息。因密码泄露造成的数据异常、信息丢失等情况，由账号持有人自行负责。",
+            "海院图书馆信息中心",
+          ],
+          replies: [],
+        },
+        "2-1-2": {
+          devId: "2-1-2",
+          type: "论坛帖",
+          id: "2-1-2",
+          title: "【闲聊】昨天晚上在图书馆三楼看到人影……",
+          author: "一生一世海院人",
+          userId: "4829105736",
+          postedAt: "2010-12-05 21:43",
+          body: ["快闭馆的时候看到窗边好像有个20岁左右的女生。准备走的时候想去楼上看看是谁这么晚还在三楼，结果走到楼上发现根本没人……TAT"],
+          replies: [
+            { author: "一生一世海院人", userId: "5902746138", repliedAt: "2010-12-05 21:51", body: ["握爪 我在图书馆听到过楼上有女生喊救命的声音 (￣(工)￣)"] },
+            { author: "一生一世海院人", userId: "1847392056", repliedAt: "2010-12-05 22:04", body: ["楼主楼上泥萌垢了…楼上的人刚好走了呗，这都能水贴"] },
+            { author: "一生一世海院人", userId: "4829105736", repliedAt: "2010-12-05 22:12", body: [">>2楼 但是图书馆只有一个楼梯，我全程都看着楼梯啊，鸭梨山大有木有"], ownerReply: true },
+          ],
+        },
+        "2-1-3": {
+          devId: "2-1-3",
+          type: "论坛帖",
+          id: "2-1-3",
+          title: "家人们谁懂啊",
+          author: "一生一世海院人",
+          userId: "7304819265",
+          postedAt: "2025-12-18 20:27",
+          body: ["昨天快闭馆的时候在图书馆三楼看到楼道拐角有个穿白衣服的女生，结果看了眼手机再抬头人就不见了，前面就是死路，吓哭了"],
+          replies: [
+            { author: "一生一世海院人", userId: "2948160375", repliedAt: "2025-12-18 20:31", body: ["这真的是见鬼了吧，，，"] },
+            { author: "一生一世海院人", userId: "7304819265", repliedAt: "2025-12-18 20:33", body: [">>1楼 我真求求了别吓我啊啊啊啊啊啊啊"], ownerReply: true },
+            { author: "一生一世海院人", userId: "6183049275", repliedAt: "2025-12-18 20:45", body: ["我听我哥说十几年前好像图书馆真的闹过鬼诶，好像也是年轻女生。虽然最近没怎么听说了"] },
+            { author: "一生一世海院人", userId: "9031728465", repliedAt: "2025-12-18 20:52", body: [">>3楼 差不多得了 都过了十几年了鬼也不长长大吗  来点有创意的行不行 真闹麻了"] },
+            { author: "一生一世海院人", userId: "6183049275", repliedAt: "2025-12-18 20:58", body: [">>4楼 我服了，又不是我看到的鬼你跟我说有什么用，去和楼主说啊"] },
+          ],
+        },
+        "2-1-4": {
+          devId: "2-1-4",
+          type: "论坛帖",
+          id: "2-1-4",
+          title: "【闲聊】图书馆守则更新了",
+          author: "一生一世海院人",
+          userId: "5729301846",
+          postedAt: "2010-10-25 18:09",
+          body: ["以前都可以在图书馆刷夜，现在晚上10点就得走了，不给力啊"],
+          replies: [
+            { author: "一生一世海院人", userId: "6842051937", repliedAt: "2010-10-25 18:42", body: ["学校是觉得我们不认识图书管理员吗 还要特地提醒一句图书管理员是谁 orz"] },
+          ],
+        },
+        "2-1-5": {
+          devId: "2-1-5",
+          type: "论坛帖",
+          id: "2-1-5",
+          title: "【闲聊】你们最近有没有在图书馆听到过婴儿哭声啊",
+          author: "一生一世海院人",
+          userId: "8157392046",
+          postedAt: "2011-08-17 23:31",
+          body: ["如题 zszszs"],
+          replies: [
+            { author: "一生一世海院人", userId: "3049281756", repliedAt: "2011-08-17 23:39", body: ["没有诶、、、楼主不要吓窝"] },
+            { author: "一生一世海院人", userId: "6294718053", repliedAt: "2011-08-18 00:08", body: ["我之前听到过！还以为是听错了"] },
+            { author: "一生一世海院人", userId: "a00013", repliedAt: "2011-09-07 10:15", body: ["问题已解决，是一只猫在发情期，已经赶走处理"] },
+            { author: "一生一世海院人", userId: "7519382604", repliedAt: "2011-09-07 10:20", body: [">>3楼 大师球！"] },
+            { author: "一生一世海院人", userId: "2604918375", repliedAt: "2011-09-07 17:22", body: [">>3楼 捉"] },
+            { author: "一生一世海院人", userId: "9430275816", repliedAt: "2011-09-08 10:30", body: ["哈哈哈，能去拍5集走进科学了"] },
+            { author: "一生一世海院人", userId: "9434452814", repliedAt: "2011-09-08 14:20", body: [">>3楼 惊了 副校长亲自来回复"] },
+          ],
+        },
+        "2-1-6": {
+          devId: "2-1-6",
+          type: "论坛帖",
+          id: "2-1-6",
+          title: "【闲聊】阅读亭真的好有用",
+          author: "一生一世海院人",
+          userId: "4185729306",
+          postedAt: "2011-09-09 16:18",
+          body: ["如题，lz属于一定要大声读出来才能记住内容的人，但以前在图书馆里都不让大声读书，现在图书馆设置的这个阅读亭真的是帮大忙了QAQ 在里面大声读书都不会吵到别人"],
+          replies: [
+            { author: "一生一世海院人", userId: "5728391046", repliedAt: "2011-09-09 16:20", body: ["感谢李副校长提议"] },
+            { author: "一生一世海院人", userId: "6804139275", repliedAt: "2011-09-09 16:21", body: ["感谢李副校长提议"] },
+            { author: "一生一世海院人", userId: "3917502846", repliedAt: "2011-09-09 16:24", body: ["让我来破坏队形！"] },
+            { author: "一生一世海院人", userId: "2846195730", repliedAt: "2011-09-09 16:26", body: [">>3楼 强迫症受不了了！"] },
+            { author: "一生一世海院人", userId: "1937462058", repliedAt: "2011-09-09 16:28", body: [">>4楼 4楼你也破坏队形了"] },
+          ],
+        },
+        "2-1-7": {
+          devId: "2-1-7",
+          type: "公告",
+          id: "2-1-7",
+          title: "关于“打卡贴”检索规则调整的通知",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2026-06-23 09:00",
+          body: [
+            "为优化信息管理系统检索效率，图书馆信息中心将于近期对打卡类帖子实施统一索引管理。",
+            "即日起，系统将自动为符合条件的打卡贴添加“打卡”关键词索引。用户使用关键词搜索功能检索相关内容时，搜索结果页面仅显示最新7条相关回复记录。",
+            "本次调整仅影响搜索结果展示方式，不影响原帖及历史回复内容的正常浏览、发布与保存。",
+            "请广大师生合理使用系统资源，共同维护良好的交流环境。",
+            "图书馆信息中心",
+          ],
+          replies: [],
+        },
+        "2-1-8-1": {
+          devId: "2-1-8-1",
+          type: "论坛帖",
+          id: "2-1-8-1",
+          title: "譁�ｭ怜喧縺代＠縺ｦ縺�※縲√≧�",
+          author: "一生一世海院人",
+          userId: "5062719384",
+          postedAt: "2026-06-23 06:11",
+          body: ["�縺薙�譁�ｭ怜喧縺代＠縺ｦ縺�※縲√≧繧上Γ繝ｳ繝峨￥縺�"],
+          replies: [],
+        },
+        "2-1-8-2": {
+          devId: "2-1-8-2",
+          type: "论坛帖",
+          id: "2-1-8-2",
+          title: "繝｡繝ｳ繝峨￥縺輔→縺ｪ縺｣縺溘％�",
+          author: "一生一世海院人",
+          userId: "7204961835",
+          postedAt: "2026-06-23 07:34",
+          body: ["譁�ｭ怜喧縺代＠縺ｦ縺�※縲√≧�　�　縺溘％縺ｨ縺ゅｊ縺ｾ縺帙ｓ"],
+          replies: [],
+        },
+        "2-1-8-3": {
+          devId: "2-1-8-3",
+          type: "论坛帖",
+          id: "2-1-8-3",
+          title: "厂里的集体宿舍人满为患",
+          author: "一生一世海院人",
+          userId: "6392841057",
+          postedAt: "2026-06-23 08:22",
+          body: ["处，厂里的集体宿舍人满为患，后来的人无处容身，像我，就需要租间水池。我正站在那里，忽然一阵音乐响起。海口抚阳中医每周三、周六上午，鹿石所刻形象 为 飞 廉女座女生"],
+          replies: [],
+        },
+        "2-1-8-4": {
+          devId: "2-1-8-4",
+          type: "论坛帖",
+          id: "2-1-8-4",
+          title: "zzzzzzzzz",
+          author: "一生一世海院人",
+          userId: "a00013",
+          postedAt: "2026-06-23 09:18",
+          body: ["haowiehf；aoweiff979833uv（* Y£H"],
+          replies: [],
+        },
+        "2-1-8-5": {
+          devId: "2-1-8-5",
+          type: "论坛帖",
+          id: "2-1-8-5",
+          title: "�縺薙％縺ｯ蜈･蜿｣縺ｧ縺ｯ縺ゅｊ縺ｾ縺帙ｓ",
+          author: "一生一世海院人",
+          userId: "1846509273",
+          postedAt: "2026-06-23 10:04",
+          body: ["�　譁�ｭ怜喧縺代＠縺ｦ縺�※縲√≧繧上Γ繝ｳ繝峨￥縺輔→　�"],
+          replies: [],
+        },
+        "2-1-8-6": {
+          devId: "2-1-8-6",
+          type: "论坛帖",
+          id: "2-1-8-6",
+          title: "繧ｹ繧ｯ繝ｪ繝励ヨ�蜀咏悄縺励↑縺�",
+          author: "一生一世海院人",
+          userId: "9573184062",
+          postedAt: "2026-06-23 11:46",
+          body: ["蜈域ｰ励′縺ゅｊ縺ｾ縺帙ｓ縺�?�?�?　繝ｭ繧ｰ縺ｯ隕九※縺�ｋ"],
+          replies: [],
+        },
+        "2-1-8-7": {
+          devId: "2-1-8-7",
+          type: "论坛帖",
+          id: "2-1-8-7",
+          title: "�?�?�?逕ｻ髱｢繧帝哩縺倥ｋ縺ｪ",
+          author: "一生一世海院人",
+          userId: "2739506814",
+          postedAt: "2026-06-23 13:09",
+          body: ["�縺薙�譁�ｭ怜喧縺代＠縺ｦ縺�※縺ゅｊ縺ｾ縺帙ｓ縺�　�"],
+          replies: [],
+        },
+        "2-1-9": {
+          devId: "2-1-9",
+          type: "论坛帖",
+          id: "2-1-9",
+          title: "喜报",
+          author: "图书馆管理员",
+          userId: "a00001",
+          postedAt: "2020-05-02 10:00",
+          body: [
+            "在上月举办的海州市河口区“我心飞扬”儿童绘画大赛中，我校校长图建平家属，图云舒小朋友创作的作品《我和我的妈妈》荣获二等奖。",
+            "在比赛期间，我校广大师生积极关注赛事进展，以实际投票支持参赛选手，为营造关心儿童成长、支持文化艺术活动的良好氛围作出了积极贡献。",
+            "海州法律社会科学学院",
+            "2020年5月",
+          ],
+          image: "../assets/mom-award.png",
+          imageAlt: "图云舒小朋友获奖作品《我和我的妈妈》",
+          replies: [],
+        },
+      };
+
+      const SEARCH_INDEX = {
+        野兽: ["post-template"],
+        图书馆: ["2-1-1", "2-1-4", "2-1-6", "2-1-7"],
+        鬼: ["2-1-2", "2-1-3", "2-1-5"],
+        闹鬼: ["2-1-2", "2-1-3", "2-1-5"],
+        女鬼: ["2-1-2", "2-1-3"],
+        婴儿: ["2-1-5"],
+        小孩: ["2-1-5"],
+        哭: ["2-1-5"],
+        校长: ["2-1-6", "2-1-9"],
+        副校长: ["2-1-6"],
+        李校长: ["2-1-6"],
+        李副校长: ["2-1-6"],
+        喜报: ["2-1-9"],
+        打卡: ["2-1-8-7", "2-1-8-6", "2-1-8-5", "2-1-8-4", "2-1-8-3", "2-1-8-2", "2-1-8-1"],
+      };
+
+      const FILES = {
+        "mom-award-image": {
+          id: "mom-award-image",
+          type: "image",
+          title: "我和我的妈妈.png",
+          src: "../assets/mom-award.png",
+          viewer: "./momAwardViewer.html",
+          alt: "图云舒小朋友获奖作品《我和我的妈妈》",
+        },
+      };
+
+      const FILE_SEARCH_INDEX = {
+        我和我的妈妈: ["mom-award-image"],
+        "《我和我的妈妈》": ["mom-award-image"],
+      };
+
+      const searchForm = document.querySelector("#searchForm");
+      const searchInput = document.querySelector("#searchInput");
+      const resultSummary = document.querySelector("#resultSummary");
+      const results = document.querySelector("#results");
+      const navLinks = document.querySelectorAll("[data-nav]");
+      const imageModal = document.querySelector("#imageModal");
+      const imageModalTitle = document.querySelector("#imageModalTitle");
+      const imageModalFrame = document.querySelector("#imageModalFrame");
+      const imageModalClose = document.querySelector("#imageModalClose");
+      const loginButton = document.querySelector("#loginButton");
+      const loginModal = document.querySelector("#loginModal");
+      const loginForm = document.querySelector("#loginForm");
+      const loginClose = document.querySelector("#loginClose");
+      const loginUserId = document.querySelector("#loginUserId");
+      const loginPassword = document.querySelector("#loginPassword");
+      const loginError = document.querySelector("#loginError");
+      const LOGIN_USER_ID = "a00013";
+      const LOGIN_PASSWORD = "tujianping";
+      const LOGIN_SUCCESS_PAGE = "./stage3.html";
+
+      function renderResults(posts, keyword, files = []) {
+        if (!keyword) {
+          resultSummary.textContent = "等待检索。";
+          results.innerHTML = '<div class="empty-state">尚未输入关键词。</div>';
+          return;
+        }
+
+        if (!posts.length && !files.length) {
+          resultSummary.textContent = `未找到与「${escapeHtml(keyword)}」相关的帖子或文件。`;
+          results.innerHTML = '<div class="empty-state">没有符合条件的归档记录。</div>';
+          return;
+        }
+
+        const sortedPosts = sortPostsByDate(posts);
+        resultSummary.textContent = `找到 ${sortedPosts.length + files.length} 条与「${escapeHtml(keyword)}」相关的记录。`;
+        results.innerHTML = files
+          .map(
+            (file) => `
+              <button class="file-row" type="button" data-image-id="${file.id}">
+                <span class="file-icon">IMG</span>
+                <span class="file-title">${escapeHtml(file.title)}</span>
+                <span class="file-type">图片文件</span>
+              </button>
+            `,
+          )
+          .join("") + sortedPosts
+          .map(
+            (post) => `
+              <button class="post-row" type="button" data-post-id="${post.id}">
+                <span class="post-title">${escapeHtml(post.title)}</span>
+                <span class="post-author">${escapeHtml(post.author)}</span>
+                <span class="post-date">${escapeHtml(post.postedAt)}</span>
+              </button>
+            `,
+          )
+          .join("");
+      }
+
+      function renderAnnouncementList() {
+        const announcements = sortPostsByDate(Object.values(POSTS).filter((post) => post.type === "公告"));
+        resultSummary.textContent = `共 ${announcements.length} 条公告。`;
+        results.innerHTML = `
+          <div class="announcement-list">
+            ${announcements
+              .map(
+                (post) => `
+                  <button class="announcement-row" type="button" data-post-id="${post.id}">
+                    <span class="announcement-title">${escapeHtml(post.title)}</span>
+                    <span class="announcement-author">${escapeHtml(post.author)}</span>
+                    <span class="announcement-date">${escapeHtml(post.postedAt)}</span>
+                  </button>
+                `,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function showSearchView() {
+        document.querySelector(".search-title").textContent = "旧版论坛帖子检索";
+        document.querySelector(".search-help").textContent =
+          "输入完整关键词后点击搜索。旧系统不支持全文检索，仅返回归档索引中仍可读取的帖子条目。";
+        searchForm.hidden = false;
+        const keyword = searchInput.value.trim();
+        const posts = keyword ? (SEARCH_INDEX[keyword] || []).map((id) => POSTS[id]).filter(Boolean) : [];
+        const files = keyword ? (FILE_SEARCH_INDEX[keyword] || []).map((id) => FILES[id]).filter(Boolean) : [];
+        renderResults(posts, keyword, files);
+      }
+
+      function showAnnouncementView() {
+        document.querySelector(".search-title").textContent = "公告";
+        document.querySelector(".search-help").textContent = "旧版系统公告列表。公告也可以通过对应关键词搜索到。";
+        searchForm.hidden = true;
+        renderAnnouncementList();
+      }
+
+      function setActiveNav(target) {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.nav === target);
+        });
+      }
+
+      function sortPostsByDate(posts) {
+        return [...posts].sort((a, b) => new Date(a.postedAt.replaceAll("-", "/")) - new Date(b.postedAt.replaceAll("-", "/")));
+      }
+
+      function openPostWindow(post) {
+        const postUrl = new URL(window.location.href);
+        postUrl.searchParams.set("post", post.id);
+        const postWindow = window.open(postUrl.href, "_blank", "width=900,height=680");
+        if (!postWindow) {
+          resultSummary.textContent = "弹出窗口被浏览器阻止，请允许弹窗后重试。";
+        }
+      }
+
+      function renderPostPage(post) {
+        document.title = post.title;
+        document.body.innerHTML = buildPostArticle(post);
+      }
+
+      function buildPostArticle(post) {
+        return `
+          <article class="thread">
+            <header>
+              <h1>${escapeHtml(post.title)}</h1>
+            </header>
+            ${renderPostBlock({
+              role: "楼主",
+              shellClass: "owner",
+              author: post.author,
+              userId: post.userId,
+              dateLabel: "发帖日期",
+              dateValue: post.postedAt,
+              body: post.body,
+              image: post.image,
+              imageAlt: post.imageAlt,
+            })}
+            ${(post.replies || [])
+              .map((reply, index) =>
+                renderPostBlock({
+                  role: reply.ownerReply ? "楼主" : "回复人",
+                  shellClass: "reply",
+                  author: reply.author,
+                  userId: reply.userId,
+                  dateLabel: "回复日期",
+                  dateValue: reply.repliedAt,
+                  body: reply.body,
+                  floorLabel: `${index + 1}楼`,
+                }),
+              )
+              .join("")}
+          </article>
+        `;
+      }
+
+      function renderDefaultAvatar() {
+        return `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="23" r="12" fill="#7b8796" />
+            <path fill="#7b8796" d="M12 57c2.8-13.5 12-21 20-21s17.2 7.5 20 21H12Z" />
+          </svg>
+        `;
+      }
+
+      function renderPostBlock({ role, shellClass, author, userId, dateLabel, dateValue, body, image, imageAlt, floorLabel }) {
+        return `
+          <div class="post-shell ${shellClass}">
+            <aside class="user-card">
+              <div class="role-badge">${escapeHtml(role)}</div>
+              <div class="avatar">${renderDefaultAvatar()}</div>
+              <div class="username">${escapeHtml(author)}</div>
+              <div class="user-id">ID：${escapeHtml(userId)}</div>
+              ${floorLabel ? `<div class="floor-label">${escapeHtml(floorLabel)}</div>` : ""}
+            </aside>
+            <section class="post-content">
+              <div class="date-table">
+                <span>${escapeHtml(dateLabel)}</span>
+                <span>${escapeHtml(dateValue)}</span>
+              </div>
+              <div class="body">${renderContent(body)}${renderPostImage(image, imageAlt)}</div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderContent(content) {
+        return []
+          .concat(content || [])
+          .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+          .join("");
+      }
+
+      function renderPostImage(image, imageAlt) {
+        if (!image) return "";
+        const stageBaseUrl = new URL(".", window.location.href);
+        const resolvedImage = new URL(image, stageBaseUrl).href;
+        return `<figure class="post-image"><img src="${escapeHtml(resolvedImage)}" alt="${escapeHtml(imageAlt || "")}" /><figcaption>${escapeHtml(imageAlt || "")}</figcaption></figure>`;
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const keyword = searchInput.value.trim();
+        const posts = (SEARCH_INDEX[keyword] || []).map((id) => POSTS[id]).filter(Boolean);
+        const files = (FILE_SEARCH_INDEX[keyword] || []).map((id) => FILES[id]).filter(Boolean);
+        setActiveNav("search");
+        renderResults(posts, keyword, files);
+      });
+
+      results.addEventListener("click", (event) => {
+        const row = event.target.closest("[data-post-id]");
+        if (row) {
+          const post = POSTS[row.dataset.postId];
+          if (post) openPostWindow(post);
+          return;
+        }
+
+        const imageRow = event.target.closest("[data-image-id]");
+        if (!imageRow) return;
+        const file = FILES[imageRow.dataset.imageId];
+        if (file) openImageModal(file);
+      });
+
+      function openImageModal(file) {
+        imageModalTitle.textContent = file.title;
+        imageModalFrame.src = new URL(file.viewer || file.src, new URL(".", window.location.href)).href;
+        imageModalFrame.title = file.alt || file.title;
+        imageModal.classList.remove("hidden");
+      }
+
+      function closeImageModal() {
+        imageModal.classList.add("hidden");
+        imageModalFrame.src = "about:blank";
+        imageModalFrame.title = "图片预览";
+      }
+
+      imageModalClose.addEventListener("click", closeImageModal);
+
+      imageModal.addEventListener("click", (event) => {
+        if (event.target === imageModal) closeImageModal();
+      });
+
+      function openLoginModal() {
+        loginError.textContent = "";
+        loginModal.classList.remove("hidden");
+        loginUserId.focus();
+      }
+
+      function closeLoginModal() {
+        loginModal.classList.add("hidden");
+        loginForm.reset();
+        loginError.textContent = "";
+      }
+
+      loginButton.addEventListener("click", openLoginModal);
+      loginClose.addEventListener("click", closeLoginModal);
+
+      loginModal.addEventListener("click", (event) => {
+        if (event.target === loginModal) closeLoginModal();
+      });
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const userId = loginUserId.value.trim();
+        const password = loginPassword.value;
+
+        if (userId === LOGIN_USER_ID && password === LOGIN_PASSWORD) {
+          loginError.textContent = "";
+          const loginWindow = window.open(LOGIN_SUCCESS_PAGE, "_blank");
+          if (!loginWindow) {
+            loginError.textContent = "弹出窗口被浏览器阻止，请允许弹窗后重试。";
+          }
+          return;
+        }
+
+        loginError.textContent = "用户名或密码错误！";
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+
+          if (link.dataset.nav === "announcements") {
+            setActiveNav("announcements");
+            showAnnouncementView();
+            return;
+          }
+
+          setActiveNav("search");
+          showSearchView();
+        });
+      });
+
+      const initialPostId = new URLSearchParams(window.location.search).get("post");
+      if (initialPostId && POSTS[initialPostId]) {
+        renderPostPage(POSTS[initialPostId]);
+      }
+    </script>
+  </body>
+</html>

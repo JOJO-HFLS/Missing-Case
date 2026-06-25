@@ -53,6 +53,22 @@ const fileSystem = {
           </ul>`,
       },
       {
+                id: "gibberish-recovery-helper",
+                kind: "tool",
+                name: "乱码恢复助手",
+                iconType: "exe",
+                toolType: "gibberishRecover",
+                mappings: {
+                  "æ™“æ²³å±±": "晓河山",
+                  "å›¾ä¹¦é¦†": "图书馆",
+                  "æˆ‘çˆ±æµ·é™¢": "一生一世海院人",
+                  "å¢“ç¢‘": "墓碑",
+                  "ä¹±åŸ": "乱坟",
+                  "å›¾���†ä¹±åŸ‘çˆ±æ銝剜��皜祈ä¹¦é¦岫撠舘⏛": "隐藏文件夹PW：hfls666",
+                  "å›¾†ä¹±åŸ譁ｭ怜喧縺代＠縺ｦ縺※縲√≧繧上Γ繝ｳ繝峨￥縺輔→縺ｪ縺｣縺溘％縺ｨ縺ゅｊ縺ｾ縺帙ｓ縺?": "/system.hfls.edu/legacy_sync_cache",
+                },
+              },
+      {
         id: "docs",
         kind: "folder",
         name: "我的文档",
@@ -347,7 +363,7 @@ const fileSystem = {
                     <p>连续长期未使用的账号可能被系统自动判定为无效账号并删除。确需保留账号的师生，请每月至少登录一次并发布一条有效内容。</p>
 
                     <h2>五、旧版系统身份验证模块已停止维护</h2>
-                    <p>自本通知发布之日起，系统内所有用户名称将统一显示为“我爱海院”。该情况属于正常现象，不影响账号实际归属。若您发现系统内存在多个“我爱海院”同时在线、同时发帖或同时回复的情况，请勿向管理员反馈。旧版系统用户数量较多，出现上述情况属于正常现象。</p>
+                    <p>自本通知发布之日起，系统内所有用户名称将统一显示为“一生一世海院人”。该情况属于正常现象，不影响账号实际归属。若您发现系统内存在多个“一生一世海院人”同时在线、同时发帖或同时回复的情况，请勿向管理员反馈。旧版系统用户数量较多，出现上述情况属于正常现象。</p>
 
                     <hr />
                     <p>请广大师生积极配合系统升级与维护工作，共同维护图书馆信息服务平台安全稳定运行。</p>
@@ -414,21 +430,6 @@ const fileSystem = {
                     <p class="gibberish-final-line">å›¾���†ä¹±åŸ‘çˆ±æ銝剜��皜祈ä¹¦é¦岫撠舘⏛</p>
                   </article>`,
               },
-              {
-                id: "gibberish-recovery-helper",
-                kind: "tool",
-                name: "乱码恢复助手",
-                iconType: "exe",
-                toolType: "gibberishRecover",
-                mappings: {
-                  "æ™“æ²³å±±": "晓河山",
-                  "å›¾ä¹¦é¦†": "图书馆",
-                  "æˆ‘çˆ±æµ·é™¢": "我爱海院",
-                  "å¢“ç¢‘": "墓碑",
-                  "ä¹±åŸ": "乱坟",
-                  "å›¾���†ä¹±åŸ‘çˆ±æ銝剜��皜祈ä¹¦é¦岫撠舘⏛": "隐藏文件夹PW：zhenxiang123"
-                },
-              },
             ]
           },
         ],
@@ -437,15 +438,70 @@ const fileSystem = {
         id: "hidden-folder",
         kind: "hiddenLockedFolder",
         name: "隐藏文件夹",
-        password: "zhenxiang123",
+        password: "hfls666",
         hidden: true,
         children: [
           {
             id: "hidden-note",
             kind: "text",
-            name: "隐藏说明.txt",
+            name: "未命名.txt",
             content:
-              "你打开了隐藏文件夹。\n\n这个文件夹后续可以作为进入第二个大页面（BBS论坛）的关键入口。",
+              "HFLS曾经把图书馆信息系统作为校内论坛来使用，但新系统没有迁移以前的数据，导致以前的校园传说都得去旧系统里找。。。\n而且旧系统中以前的很多数据已经被删除，只能靠搜索一些关键词来找零碎的信息，我真服了\n有这样的精神，无论做什么我都会成功的。我真是爱海院爱得深沉。。。",
+          },
+          {
+            id: "investigation-reference-material",
+            kind: "text",
+            name: "调查参考资料",
+            contentHtml: `
+              <h1>调查参考资料</h1>
+              <p>成年人在有饮水、无进食的情况下可以坚持30到70天。由于儿童的新陈代谢率显著高于成人，且体内脂肪与糖原储备较少，其耐受饥饿的能力远比成年人脆弱，通常只能坚持1周左右。</p>
+              <p>然而，由于成年人需要承担更多劳动工作，同时成年人会倾向于将食物留给儿童，因此在实际情况中，成年人与儿童共同陷入饥饿场景时，往往是儿童存活下来的情况更多。</p>`,
+          },
+          {
+            id: "admin-office-old-system-notice",
+            kind: "text",
+            name: "关于禁止访问旧版系统的公告",
+            contentHtml: `
+              <article class="admin-announcement">
+                <p class="admin-category">行政处公告</p>
+                <h1>关于禁止访问旧版系统及异常访问行为处置的公告</h1>
+                <p class="admin-subtitle">监测到部分账号存在疑似使用爬虫、脚本等电脑程序进行自动打卡的行为</p>
+                <div class="admin-meta">
+                  <span>海州法律社会科学学院行政处</span>
+                  <time datetime="2026-06-23">2026年6月23日 09:30</time>
+                </div>
+
+                <p>近日，学校信息系统运行监测模块记录到，个别同学的账号存在非正常访问旧版系统的行为。疑似使用爬虫、脚本、自动点击工具或其他电脑程序进行自动打卡。</p>
+                <p>为维护校园信息管理秩序，保障系统数据准确性和账号安全，现就有关事项公告如下。</p>
+                <p>一、即日起，所有师生在任何情况下均不得访问旧版系统。不得以测试、补签、恢复记录、确认历史数据、查看异常提示等理由进入旧版系统页面。</p>
+                <p>二、严禁使用任何形式的自动化程序访问学校系统。包括但不限于爬虫程序、批量请求脚本、自动打卡工具、模拟登录工具及浏览器插件自动操作。</p>
+                <p>三、系统将持续记录异常访问的时间、路径、终端信息及操作间隔。若页面出现无法解释的停留、重复跳转、空白确认框、旧数据回显等情况，请立即关闭页面，不得继续点击或尝试修复。</p>
+                <p>四、凡被判定为异常访问的记录，将不再由二级部门单独处理，相关日志会直接汇总报送校长办公室。</p>
+                <p>请各单位及时通知所属师生严格遵守本公告要求。行政处将继续对旧版系统相关访问进行监测。</p>
+              </article>`,
+          },
+          {
+            id: "legacy-system-portal",
+            kind: "tool",
+            name: "旧系统入口",
+            iconType: "exe",
+            toolType: "legacyPortal",
+            username: "一生一世海院人",
+            userId: "1145141919",
+            correctAddress: "/system.hfls.edu/legacy_sync_cache",
+            targetUrl: "./pages/librarysystemArchive.html",
+          },
+          {
+            id: "legacy-sync-cache",
+            kind: "text",
+            name: "legacy_sync_cache.tmp",
+            iconType: "cache",
+            contentHtml: `
+              <article class="cache-log-doc">
+                <pre><code>[09:31:22] legacy_check failed
+[09:31:24] redirect_link = <span class="copyable-gibberish" title="可复制">å›¾���†ä¹±åŸ譁�ｭ怜喧縺代＠縺ｦ縺�※縲√≧繧上Γ繝ｳ繝峨￥縺輔→縺ｪ縺｣縺溘％縺ｨ縺ゅｊ縺ｾ縺帙ｓ縺�?</span>
+[09:31:24] <span class="cache-error-line">invalid address access denied</span></code></pre>
+              </article>`,
           },
         ],
       },
@@ -570,9 +626,10 @@ function getIconSvg(type) {
     hidden: `<svg class="${className}" viewBox="0 0 32 32"><path fill="currentColor" d="M3 10a3 3 0 0 1 3-3h7l2.7 3H26a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10Z"/><path fill="#fff" d="M9 18.8c1.8-3 4.1-4.5 7-4.5s5.2 1.5 7 4.5c-1.8 3-4.1 4.5-7 4.5s-5.2-1.5-7-4.5Zm7 2.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></svg>`,
     doc: `<svg class="${className}" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M9 4h10l5 5v19H9z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" d="M13 16h8M13 21h8"/><path fill="currentColor" d="M18 4v7h7"/></svg>`,
     image: `<svg class="${className}" viewBox="0 0 32 32"><rect width="20" height="22" x="6" y="5" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/><circle cx="13" cy="12" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m9 23 5-6 4 4 2-3 3 5"/></svg>`,
-    audio: `<svg class="${className}" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M18 7v15.5a4 4 0 1 1-2-3.5V10l9-2v10.5a4 4 0 1 1-2-3.5V7.8L18 9Z"/></svg>`,
+    audio: `<svg class="${className}" viewBox="0 0 24 24" role="img" aria-label="音频文件"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6h6M9 18v-6l6-2v6"/><circle cx="9" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
     video: `<svg class="${className}" viewBox="0 0 32 32"><rect width="17" height="13" x="5" y="10" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/><path fill="currentColor" d="m22 14 6-3v11l-6-3z"/></svg>`,
     archive: `<svg class="${className}" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M9 4h10l5 5v19H9z"/><path fill="currentColor" d="M18 4v7h7M13 13h3v3h-3zm3 3h3v3h-3zm-3 3h3v3h-3z"/></svg>`,
+    cache: `<svg class="${className}" viewBox="0 0 32 32" role="img" aria-label="缓存文件"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" d="M8 4h11l5 5v19H8z"/><path fill="currentColor" d="M18 4v7h7"/><ellipse cx="15.5" cy="15" fill="none" stroke="currentColor" stroke-width="2.1" rx="5.8" ry="2.7"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1" d="M9.7 15v4.8c0 1.5 2.6 2.7 5.8 2.7s5.8-1.2 5.8-2.7V15"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M23.6 17.4h2.8v-2.8M25.9 17a5.5 5.5 0 0 0-2.5-4.2"/></svg>`,
     exe: `<svg class="${className}" viewBox="0 0 32 32" role="img" aria-label="exe文件"><path fill="currentColor" d="M8 3.5h11.2L26 10.3V26a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3Z"/><path fill="#fed7aa" d="M19 3.8v5.6a1.3 1.3 0 0 0 1.3 1.3h5.4Z"/><rect width="16.8" height="11.6" x="7.6" y="12.4" fill="#fff7ed" rx="2"/><g fill="none" stroke="#c2410c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><circle cx="14" cy="18.3" r="2.7"/><path d="M14 13.8v-1.1M14 23.9v-1.1M9.5 18.3H8.4M19.6 18.3h-1.1M10.8 15.1l-.8-.8M18 22.3l-.8-.8M17.2 15.1l.8-.8M10 22.3l.8-.8"/><circle cx="21" cy="14.9" r="1.9"/><path d="M21 11.7v-.8M21 18.9v-.8M17.8 14.9H17M25 14.9h-.8M18.7 12.6l-.6-.6M23.9 17.8l-.6-.6M23.3 12.6l.6-.6M18.1 17.8l.6-.6"/></g><path fill="#fff" fill-opacity=".72" d="M8.5 6.4h7.8v2H8.5z"/><path fill="#9a3412" fill-opacity=".28" d="M8 29h15a3 3 0 0 0 3-3v-1H5v1a3 3 0 0 0 3 3Z"/></svg>`,
   };
 
@@ -626,6 +683,8 @@ function openFilePreview(file) {
     fileDialogBody.innerHTML = `<img class="image-preview" src="${file.src}" alt="${file.alt || file.name}" referrerpolicy="no-referrer" />`;
   } else if (file.kind === "tool" && file.toolType === "gibberishRecover") {
     openGibberishRecoveryTool(file);
+  } else if (file.kind === "tool" && file.toolType === "legacyPortal") {
+    openLegacyPortalTool(file);
   } else if (file.contentHtml) {
     fileDialogBody.innerHTML = `<article class="document-preview document-html">${file.contentHtml}</article>`;
   } else {
@@ -651,6 +710,34 @@ function openGibberishRecoveryTool(file) {
       <div class="recovery-output-wrap">
         <strong>输出栏</strong>
         <output class="recovery-output" data-recovery-output>等待输入。</output>
+      </div>
+    </section>
+  `;
+}
+
+function openLegacyPortalTool(file) {
+  fileDialogBody.innerHTML = `
+    <section class="legacy-portal" data-tool-id="${file.id}">
+      <div class="legacy-window">
+        <div class="legacy-window-bar">
+          <span class="legacy-status-dot"></span>
+          <span>旧版信息系统连接器</span>
+        </div>
+        <div class="legacy-account-grid">
+          <label>用户名：</label>
+          <input type="text" value="${escapeHtml(file.username)}" disabled />
+          <label>用户ID：</label>
+          <input type="text" value="${escapeHtml(file.userId)}" disabled />
+        </div>
+        <label class="legacy-address-label" for="legacyAddressInput">地址链接：</label>
+        <div class="legacy-link-row">
+          <input id="legacyAddressInput" class="legacy-address-input" type="text" spellcheck="false" autocomplete="off" />
+          <button class="primary-button legacy-link-button" type="button" data-legacy-link-action>
+            <span class="legacy-button-text">链接</span>
+            <span class="legacy-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <output class="legacy-link-output" data-legacy-link-output></output>
       </div>
     </section>
   `;
@@ -694,6 +781,42 @@ fileDialogBody.addEventListener("click", (event) => {
 
   output.classList.add("recovery-error");
   output.textContent = "无法恢复无法恢复无法恢复无法恢复无法恢复无法恢复";
+});
+
+fileDialogBody.addEventListener("click", (event) => {
+  const action = event.target.closest("[data-legacy-link-action]");
+  if (!action || action.disabled) return;
+
+  const toolPanel = event.target.closest("[data-tool-id]");
+  const tool = findItemById(fileSystem.root, toolPanel?.dataset.toolId);
+  const input = toolPanel?.querySelector("#legacyAddressInput");
+  const output = toolPanel?.querySelector("[data-legacy-link-output]");
+  if (!tool || !input || !output) return;
+
+  action.disabled = true;
+  action.classList.add("is-loading");
+  toolPanel.classList.remove("has-error");
+  output.classList.remove("legacy-error", "legacy-success");
+  output.textContent = "";
+
+  window.setTimeout(() => {
+    action.disabled = false;
+    action.classList.remove("is-loading");
+
+    if (input.value.trim() !== tool.correctAddress) {
+      toolPanel.classList.add("has-error");
+      output.classList.add("legacy-error");
+      output.textContent = "链接失败，请检查地址";
+      return;
+    }
+
+    toolPanel.classList.remove("has-error");
+    output.classList.add("legacy-success");
+    output.textContent = "链接成功";
+    window.setTimeout(() => {
+      window.open(tool.targetUrl, "_blank", "noopener");
+    }, 150);
+  }, 500);
 });
 
 function findItemById(folder, id) {

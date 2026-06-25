@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>海州法律社会科学学院监控后台</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        background: #050000;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          linear-gradient(180deg, #140000 0, #050000 42%, #000000 100%),
+          #050000;
+        color: #d90000;
+        font-family: "LiSu", "STLiti", "KaiTi", "SimSun", serif;
+        font-size: 15px;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .stage3-shell {
+        width: min(1120px, calc(100% - 28px));
+        min-height: calc(100vh - 28px);
+        margin: 14px auto;
+        border: 1px solid #5a0000;
+        background: #070202;
+        box-shadow: inset 0 0 0 1px #210000;
+      }
+
+      .stage3-header {
+        border-bottom: 1px solid #680000;
+        background: #110000;
+      }
+
+      .title-row {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 16px 10px;
+      }
+
+      .title-row h1 {
+        margin: 0;
+        color: #ff1d1d;
+        font-size: 28px;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .operator {
+        color: #a90000;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .status-line {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid #330000;
+        color: #b90000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 12px;
+      }
+
+      .status-line span {
+        overflow: hidden;
+        border-right: 1px solid #330000;
+        padding: 6px 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .stage3-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .module-panel,
+      .detail-panel {
+        border: 1px solid #4c0000;
+        background: #030000;
+      }
+
+      .panel-head {
+        border-bottom: 1px solid #4c0000;
+        padding: 7px 10px;
+        background: #120000;
+        color: #ff2222;
+        font-size: 17px;
+      }
+
+      .module-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid #260000;
+        border-left: 1px solid #260000;
+      }
+
+      .module-tile {
+        display: grid;
+        min-height: 118px;
+        align-content: center;
+        gap: 8px;
+        border: 0;
+        border-right: 1px solid #260000;
+        border-bottom: 1px solid #260000;
+        padding: 14px 10px;
+        background: #070000;
+        color: #d90000;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .module-tile:nth-child(odd) {
+        background: #0d0000;
+      }
+
+      .module-tile:hover,
+      .module-tile.active {
+        background: #220000;
+        color: #ff3030;
+      }
+
+      .module-name {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .module-code {
+        color: #850000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 12px;
+      }
+
+      .detail-body {
+        min-height: 396px;
+        padding: 12px;
+        color: #c60000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .detail-title {
+        margin: 0 0 10px;
+        color: #ff1d1d;
+        font-family: "LiSu", "STLiti", "KaiTi", "SimSun", serif;
+        font-size: 24px;
+        font-weight: 400;
+      }
+
+      .detail-body p {
+        margin: 0 0 8px;
+      }
+
+      .log-box {
+        margin-top: 12px;
+        border-top: 1px solid #330000;
+        padding-top: 10px;
+        color: #8c0000;
+        white-space: pre-wrap;
+      }
+
+      .stage3-footer {
+        border-top: 1px solid #330000;
+        padding: 8px 12px;
+        color: #7c0000;
+        font-family: "SimSun", "Songti SC", serif;
+        font-size: 12px;
+      }
+
+      @media (max-width: 840px) {
+        .stage3-main {
+          grid-template-columns: 1fr;
+        }
+
+        .module-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .status-line {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .title-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .operator {
+          white-space: normal;
+        }
+
+        .module-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage3-shell">
+      <header class="stage3-header">
+        <div class="title-row">
+          <h1>海州法律社会科学学院 监控后台</h1>
+          <div class="operator">当前用户：a00013　权限：临时后台访问</div>
+        </div>
+        <div class="status-line">
+          <span>系统状态：旧版接入</span>
+          <span>监控同步：延迟 00:17:43</span>
+          <span>异常访问：记录中</span>
+          <span>自动打卡：禁止</span>
+        </div>
+      </header>
+
+      <main class="stage3-main">
+        <section class="module-panel" aria-label="后台模块">
+          <div class="panel-head">功能索引</div>
+          <div class="module-grid" id="moduleGrid">
+            <button class="module-tile active" type="button" data-module="purchase">
+              <span class="module-name">采购管理</span>
+              <span class="module-code">PROCURE_SYS</span>
+            </button>
+            <button class="module-tile" type="button" data-module="monitor">
+              <span class="module-name">监控查看</span>
+              <span class="module-code">CAMERA_VIEW</span>
+            </button>
+            <button class="module-tile" type="button" data-module="log">
+              <span class="module-name">访问日志</span>
+              <span class="module-code">ACCESS_LOG</span>
+            </button>
+            <button class="module-tile" type="button" data-module="students">
+              <span class="module-name">师生档案</span>
+              <span class="module-code">PERSON_DATA</span>
+            </button>
+            <button class="module-tile" type="button" data-module="notice">
+              <span class="module-name">系统公告</span>
+              <span class="module-code">NOTICE_BOARD</span>
+            </button>
+            <button class="module-tile" type="button" data-module="clock">
+              <span class="module-name">自动打卡记录</span>
+              <span class="module-code">CLOCK_TRACE</span>
+            </button>
+            <button class="module-tile" type="button" data-module="library">
+              <span class="module-name">图书馆摄像</span>
+              <span class="module-code">LIB_CAM_03</span>
+            </button>
+            <button class="module-tile" type="button" data-module="legacy">
+              <span class="module-name">旧系统同步</span>
+              <span class="module-code">LEGACY_SYNC</span>
+            </button>
+            <button class="module-tile" type="button" data-module="permission">
+              <span class="module-name">权限管理</span>
+              <span class="module-code">AUTH_TABLE</span>
+            </button>
+            <button class="module-tile" type="button" data-module="exception">
+              <span class="module-name">异常名单</span>
+              <span class="module-code">WATCH_LIST</span>
+            </button>
+            <button class="module-tile" type="button" data-module="backup">
+              <span class="module-name">数据备份</span>
+              <span class="module-code">BACKUP_OLD</span>
+            </button>
+            <button class="module-tile" type="button" data-module="mail">
+              <span class="module-name">校长信箱</span>
+              <span class="module-code">MAIL_ROOT</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="detail-panel" aria-live="polite">
+          <div class="panel-head">模块状态</div>
+          <div class="detail-body" id="moduleDetail"></div>
+        </aside>
+      </main>
+
+      <footer class="stage3-footer">Haizhou Law & Social Sciences College Internal Monitor Backend / Build 2009.11.03 / Do not copy screen content.</footer>
+    </div>
+
+    <script>
+      const moduleDetails = {
+        purchase: {
+          title: "采购管理",
+          lines: ["采购系统只保留文本索引。", "最近一次登记：图书馆设备更新。", "状态：只读。"],
+          log: "[PROC] pending record: 4\n[PROC] red stamp missing\n[PROC] attachment path invalid",
+        },
+        monitor: {
+          title: "监控查看",
+          lines: ["摄像头列表读取中。", "部分画面无法同步。", "请勿在非授权时间段访问旧画面。"],
+          log: "[CAM] lib_03 connected\n[CAM] lib_04 no signal\n[CAM] playground_north denied",
+        },
+        log: {
+          title: "访问日志",
+          lines: ["旧版系统仍在记录异常访问。", "爬虫、模拟登录、自动打卡均会被归入异常。"],
+          log: "[LOG] a00013 authenticated\n[LOG] legacy page opened\n[LOG] auto-check pattern: suspected",
+        },
+        students: {
+          title: "师生档案",
+          lines: ["档案库未完成迁移。", "姓名、用户ID、照片编号可查询。", "部分记录被上级锁定。"],
+          log: "[DATA] index damaged\n[DATA] row 114514 hidden\n[DATA] query must be manual",
+        },
+        notice: {
+          title: "系统公告",
+          lines: ["公告模块可读取，不可修改。", "最新公告由行政处统一发布。"],
+          log: "[NOTICE] old policy retained\n[NOTICE] principal report channel active",
+        },
+        clock: {
+          title: "自动打卡记录",
+          lines: ["自动打卡行为已被禁止。", "所有旧系统打卡记录将与访问日志合并审查。"],
+          log: "[CLOCK] script signature found\n[CLOCK] repeated request interval: 2s\n[CLOCK] report queue ready",
+        },
+        library: {
+          title: "图书馆摄像",
+          lines: ["三楼阅读区画面不稳定。", "夜间片段仅显示时间戳。", "不要长时间停留在同一画面。"],
+          log: "[LIB] camera_3f status: red\n[LIB] infant audio marker: false\n[LIB] archive frame missing",
+        },
+        legacy: {
+          title: "旧系统同步",
+          lines: ["旧系统同步服务已原则上关闭。", "仍有少量缓存被保留用于核查。"],
+          log: "[SYNC] remote address masked\n[SYNC] cache found\n[SYNC] manual recovery required",
+        },
+        permission: {
+          title: "权限管理",
+          lines: ["当前用户具备临时访问权限。", "权限表由校长室与行政处共同锁定。"],
+          log: "[AUTH] current: temporary\n[AUTH] write permission: no\n[AUTH] root account unavailable",
+        },
+        exception: {
+          title: "异常名单",
+          lines: ["异常名单会自动归档。", "频繁检索旧系统入口的账号将被标红。"],
+          log: "[WATCH] pending user count: 13\n[WATCH] crawler keyword hit\n[WATCH] export disabled",
+        },
+        backup: {
+          title: "数据备份",
+          lines: ["备份文件年代较久。", "请勿尝试批量下载。", "损坏文件仍可能保留有效文本。"],
+          log: "[BACKUP] 2010_full.zip damaged\n[BACKUP] 2014_delta.tmp exists\n[BACKUP] restore assistant required",
+        },
+        mail: {
+          title: "校长信箱",
+          lines: ["信箱接口仅显示标题。", "正文内容已被隐藏。", "部分邮件在夜间自动重排。"],
+          log: "[MAIL] inbox locked\n[MAIL] unread: 1\n[MAIL] sender field corrupted",
+        },
+      };
+
+      const moduleGrid = document.querySelector("#moduleGrid");
+      const moduleDetail = document.querySelector("#moduleDetail");
+
+      function renderModuleDetail(moduleId) {
+        const detail = moduleDetails[moduleId];
+        if (!detail) return;
+
+        moduleDetail.innerHTML = `
+          <h2 class="detail-title">${detail.title}</h2>
+          ${detail.lines.map((line) => `<p>${line}</p>`).join("")}
+          <div class="log-box">${detail.log}</div>
+        `;
+      }
+
+      moduleGrid.addEventListener("click", (event) => {
+        const tile = event.target.closest("[data-module]");
+        if (!tile) return;
+
+        moduleGrid.querySelectorAll(".module-tile").forEach((item) => item.classList.remove("active"));
+        tile.classList.add("active");
+        renderModuleDetail(tile.dataset.module);
+      });
+
+      renderModuleDetail("purchase");
+    </script>
+  </body>
+</html>
